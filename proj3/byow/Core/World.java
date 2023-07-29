@@ -1,0 +1,97 @@
+package byow.Core;
+
+import byow.TileEngine.TERenderer;
+import byow.TileEngine.TETile;
+import byow.TileEngine.Tileset;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+import java.util.Stack;
+
+public class World {
+    private Random _rnd;
+    private int _height;
+    private int _width;
+
+    private TETile[][] _map;
+    private List<Room> _rooms;
+    private Stack<Path> _path;
+    public World (Random rnd) {
+        _rnd = rnd; // not making an empty constructor bc need to be able to track seed (System.currentTimeMillis() will be used to make random seeds)
+        _height = 50;
+        _width = 80;
+        _map = new TETile[_width][_height];
+        InitMap();
+        _rooms = new ArrayList<>();
+        _path = new Stack<>();
+    }
+    public World (Random rnd, int width, int height) {
+        _rnd = rnd;
+        _height = height;
+        _width = width;
+        _map = new TETile[_width][_height];
+        InitMap();
+        _rooms = new ArrayList<>();
+        _path = new Stack<>();
+    }
+
+    public void InitMap () {
+        for (int i = 0; i < _width; i++) {
+            for (int j = 0; j < _height; j++) {
+                _map[i][j] = Tileset.NOTHING;
+            }
+        }
+    }
+
+    private void GenerateRooms() {
+        // also randomly makes paths between the generated rooms
+        int RoomAmount = _rnd.nextInt(6,12);
+        for (int i = 0; i < RoomAmount; i++) {
+            int nWidth = _rnd.nextInt(4,_width/4);
+            int nHeight = _rnd.nextInt(4,_height/4);
+            int nOx = _rnd.nextInt(3,_width - nWidth - 3);
+            int nOy = _rnd.nextInt(3,_height - nHeight - 3);
+            //pathMaking
+            if(_rooms.size() != 0) {
+                
+            }
+            _rooms.add(new Room( nWidth, nHeight, nOx, nOy, _map));
+        }
+    }
+    private void MakeWorld() {
+        //call make room (Room.class)
+        GenerateRooms();
+        for (Room room : _rooms) {
+            room.MakeRoom();
+        }
+        //call make paths (Path.class)
+        //call make walls (this class)
+        putWalls();
+
+    }
+    private void putWalls() {
+        //parse map and check if floors have either floor or void around them. If void, replace with wall.
+        for(int x = 0; x < _width; x++) {
+            for (int y = 0; y < _height; y++) {
+                if (_map[x][y].description().equals("floor")) { //check if tile is floor
+                    for (int i = -1; i < 2; i++) {
+                        for (int j = -1; j < 2; j++) {
+                            if (_map[x + i][y + j].description().equals("nothing")) {
+                                _map[x + i][y + j] = Tileset.MOUNTAIN;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    public static void main(String[] args) {
+        World wrld = new World(new Random());
+        TERenderer ter = new TERenderer();
+        ter.initialize(wrld._width, wrld._height);
+        wrld.MakeWorld();
+        ter.renderFrame(wrld._map);
+    }
+
+}
