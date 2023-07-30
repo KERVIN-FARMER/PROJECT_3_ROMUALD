@@ -61,8 +61,8 @@ public class Engine {
     private String parseInput(String input) {
         String res = "";
         int i = 1;
-        if (input.charAt(0) == 'N') {
-            while (input.charAt(i) != 'S') {
+        if (input.charAt(0) == 'N' || input.charAt(0) == 'n') {
+            while (input.charAt(i) != 'S' && input.charAt(i) != 's') {
                 res += input.charAt(i);
                 i++;
             }
