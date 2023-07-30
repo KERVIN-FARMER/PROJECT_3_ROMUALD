@@ -64,7 +64,7 @@ public class World {
             _rooms.add(nRoom);
         }
     }
-    private void MakeWorld() {
+    public void MakeWorld() {
         //call make room (Room.class)
         GenerateRooms();
         for (Room room : _rooms) {
@@ -95,8 +95,18 @@ public class World {
             }
         }
     }
+
+    public TETile[][] getMap(){
+        return _map;
+    }
+    public int getHeight() {
+        return _height;
+    }
+    public int getWidth() {
+        return _width;
+    }
     public static void main(String[] args) {
-        World wrld = new World(new Random());
+        World wrld = new World(new Random(), 80, 50);
         TERenderer ter = new TERenderer();
         ter.initialize(wrld._width, wrld._height);
         wrld.MakeWorld();
