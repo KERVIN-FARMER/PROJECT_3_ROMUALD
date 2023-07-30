@@ -52,11 +52,16 @@ public class World {
             int nHeight = _rnd.nextInt(4,_height/4);
             int nOx = _rnd.nextInt(3,_width - nWidth - 3);
             int nOy = _rnd.nextInt(3,_height - nHeight - 3);
+            //generate the room
+            Room nRoom = new Room( nWidth, nHeight, nOx, nOy, _map);
             //pathMaking
             if(_rooms.size() != 0) {
-                
+                //choose a random existing room
+                int roomIndex = _rnd.nextInt(_rooms.size());
+                Path nPath = new Path(_rooms.get(roomIndex).getMiddle(), nRoom.getMiddle(), _map);
+                _path.push(nPath);
             }
-            _rooms.add(new Room( nWidth, nHeight, nOx, nOy, _map));
+            _rooms.add(nRoom);
         }
     }
     private void MakeWorld() {
@@ -66,6 +71,10 @@ public class World {
             room.MakeRoom();
         }
         //call make paths (Path.class)
+        while (!_path.isEmpty()) {
+            Path path = _path.pop();
+            path.MakePath();;
+        }
         //call make walls (this class)
         putWalls();
 

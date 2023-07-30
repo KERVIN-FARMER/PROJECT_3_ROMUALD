@@ -14,7 +14,7 @@ public class Path {
         _map = map;
     }
 
-    private void MakePath() {
+    public void MakePath() {
         //spawn a path of floor from og to dest
         //have this be defined by edges from map, points of vertex will be center of rooms
         //start by making head

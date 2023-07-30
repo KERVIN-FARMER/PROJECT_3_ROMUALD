@@ -15,7 +15,7 @@ public class Room {
         _height = height;
         _width = width;
         _origin = new Pair<>(oX, oY);
-        _middle = new Pair<>((_origin.a + _width) / 2, (_origin.b + _height) / 2);
+        _middle = new Pair<>(_origin.a + (_width / 2), _origin.b + (_height / 2));
         _world = world;
     }
 
