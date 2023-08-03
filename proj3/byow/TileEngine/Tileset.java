@@ -33,6 +33,8 @@ public class Tileset {
     public static final TETile SAND = new TETile('▒', Color.yellow, Color.black, "sand");
     public static final TETile MOUNTAIN = new TETile('▲', Color.gray, Color.black, "mountain");
     public static final TETile TREE = new TETile('♠', Color.green, Color.black, "tree");
+    public static final TETile ENTITY = new TETile('*', Color.red, Color.black, "enemy");
+    public static final TETile CHARGE = new TETile('^', Color.black, Color.yellow, "charge");
 }
 
 
