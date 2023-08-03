@@ -1,25 +1,24 @@
 package byow.Core;
 
 import byow.TileEngine.TETile;
-import byow.TileEngine.Tileset;
-import com.github.javaparser.utils.Pair;
+import byow.TileEngine.Tileset;;
 
 public class Room {
     private int _height;
     private int _width;
-    private Pair<Integer, Integer> _origin;
-    private Pair<Integer, Integer> _middle;
+    private Pair _origin;
+    private Pair _middle;
 
     private TETile[][] _world;
     public Room(int width, int height, int oX, int oY, TETile[][] world) {
         _height = height;
         _width = width;
-        _origin = new Pair<>(oX, oY);
-        _middle = new Pair<>(_origin.a + (_width / 2), _origin.b + (_height / 2));
+        _origin = new Pair(oX, oY);
+        _middle = new Pair(_origin.a + (_width / 2), _origin.b + (_height / 2));
         _world = world;
     }
 
-    public Pair<Integer, Integer> getMiddle() {
+    public Pair getMiddle() {
         return _middle;
     }
 
