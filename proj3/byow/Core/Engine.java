@@ -50,7 +50,7 @@ public class Engine {
 
         String parsedInput = parseInput(input);
         long seed = Long.parseLong(parsedInput);
-        World wrld = new World(new Random(seed), WIDTH, HEIGHT);
+        World wrld = new World(new Random(seed), WIDTH, HEIGHT, 9);
         wrld.MakeWorld();
         //this bit is just for testing purposes
         /*TERenderer ter = new TERenderer();

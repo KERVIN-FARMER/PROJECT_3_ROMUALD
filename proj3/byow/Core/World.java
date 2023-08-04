@@ -13,6 +13,7 @@ public class World {
     private Random _rnd;
     private int _height;
     private int _width;
+    private int _level;
 
     private TETile[][] _map;
     private List<Room> _rooms;
@@ -28,9 +29,10 @@ public class World {
         _rooms = new ArrayList<>();
         _path = new Stack<>();
         _player = new Player(200, 0);
+        _level = 10;
 
     }
-    public World (Random rnd, int width, int height) {
+    public World (Random rnd, int width, int height, int level) {
         _rnd = rnd;
         _height = height;
         _width = width;
@@ -39,6 +41,7 @@ public class World {
         _rooms = new ArrayList<>();
         _path = new Stack<>();
         _player = new Player(200, 0);
+        _level = level;
     }
 
     public void InitMap () {
@@ -83,8 +86,8 @@ public class World {
         //call make walls (this class)
         putWalls();
         SpawnPlayer();
-        SpawnCharges(10);
-        SpawnEnemy(10);
+        SpawnCharges(_level);
+        SpawnEnemy(_level);
     }
     private void putWalls() {
         //parse map and check if floors have either floor or void around them. If void, replace with wall.
@@ -149,7 +152,7 @@ public class World {
         return _width;
     }
     public static void main(String[] args) {
-        World wrld = new World(new Random(), 80, 50);
+        World wrld = new World(new Random(), 80, 50, 10);
         TERenderer ter = new TERenderer();
         ter.initialize(wrld._width, wrld._height);
         wrld.MakeWorld();

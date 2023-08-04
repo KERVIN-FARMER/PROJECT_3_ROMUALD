@@ -5,6 +5,7 @@ import java.util.ArrayList;
 
 public class Enemy {
     TETile[][] Map;
+    Player Player;
 
     private ArrayList<Entity> EntityList;
     /*
