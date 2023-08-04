@@ -3,6 +3,7 @@ package byow.Core;
 import byow.TileEngine.TERenderer;
 import byow.TileEngine.TETile;
 import byow.TileEngine.Tileset;
+import edu.princeton.cs.algs4.StdDraw;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -85,9 +86,12 @@ public class World {
         }
         //call make walls (this class)
         putWalls();
+        //spawn other entities
         SpawnPlayer();
         SpawnCharges(_level);
         SpawnEnemy(_level);
+        _player.UpdateMap(_map);
+
     }
     private void putWalls() {
         //parse map and check if floors have either floor or void around them. If void, replace with wall.
@@ -141,6 +145,29 @@ public class World {
             _enemies.AddEntity(new Pair(ox, oy));
         }
     }
+    private void MoveEnemies() {
+        for (var ent : _enemies.EntityList) {
+            int ox = _rnd.nextInt(-1, 2);
+            int oy = _rnd.nextInt(-1, 2);
+            while(!_map[ent.position.a + ox][ent.position.b + oy].description().equals("floor") && !_map[ent.position.a + ox][ent.position.b + oy].description().equals("you")) {
+                ox = _rnd.nextInt(-1, 2);
+                oy = _rnd.nextInt(-1, 2);
+            }
+            if (_map[ent.position.a + ox][ent.position.b + oy].description().equals("you")) {
+                _map[ent.position.a + ox][ent.position.b + oy] = Tileset.ENTITY;
+                _map[ent.position.a][ent.position.b] = Tileset.FLOOR;
+                ent.position = new Pair(ent.position.a + ox, ent.position.b + oy);
+                _player.Dies();
+            } else {
+                _map[ent.position.a + ox][ent.position.b + oy] = Tileset.ENTITY;
+                _map[ent.position.a][ent.position.b] = Tileset.FLOOR;
+                ent.position = new Pair(ent.position.a + ox, ent.position.b + oy);
+            }
+        }
+    }
+    public Player get_player() {
+        return _player;
+    }
 
     public TETile[][] getMap(){
         return _map;
@@ -157,6 +184,42 @@ public class World {
         ter.initialize(wrld._width, wrld._height);
         wrld.MakeWorld();
         ter.renderFrame(wrld._map);
+        Player play = wrld.get_player();
+
+        while (true) {
+            if (StdDraw.hasNextKeyTyped()) {
+                switch (StdDraw.nextKeyTyped()) {
+                    case 'z':
+                        play.move('w');
+                        wrld._map = play.ReturnMap();
+                        wrld.MoveEnemies();
+                        ter.renderFrame(wrld._map);
+                        break;
+                    case 'q':
+                        play.move('a');
+                        wrld._map = play.ReturnMap();
+                        wrld.MoveEnemies();
+                        ter.renderFrame(wrld._map);
+                        break;
+
+                    case 's':
+                        play.move('s');
+                        wrld._map = play.ReturnMap();
+                        wrld.MoveEnemies();
+                        ter.renderFrame(wrld._map);
+                        break;
+
+                    case 'd':
+                        play.move('d');
+                        wrld._map = play.ReturnMap();
+                        wrld.MoveEnemies();
+                        ter.renderFrame(wrld._map);
+                        break;
+
+
+                }
+            }
+        }
     }
 
 }

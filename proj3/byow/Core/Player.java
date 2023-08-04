@@ -19,7 +19,7 @@ public class Player {
         position = new Pair (0,0);
     }
     public Boolean move(char dir) {
-        //takes in a direction to move in and  try to move. I player was able to move, update position, return true
+        //takes in a direction to move in and  try to move. If player was able to move, update position, return true
         switch (dir) {
             case 'W', 'w':
                 return checkDir(new Pair(position.a, position.b + 1));
