@@ -41,7 +41,7 @@ public class Enemy {
             // nah this is too complicated. Instead, make the movements random.
             This method is going to be moved to world in order to exploit the same random
         }*/
-        private void Destroy() {
+        public void Destroy() {
             EntityList.remove(this);
         }
     }

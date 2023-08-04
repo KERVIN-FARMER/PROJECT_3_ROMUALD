@@ -63,8 +63,9 @@ public class Player {
         return false;
     }
 
+    /* moving this to the world class
     public void attack() {
-        if (Charge > 0) {
+        if (true) {
             for (int i = -1; i < 2; i++) {
                 for (int j = -1; j < 2; j++) {
                     if (Map[position.a + i][position.b].description().equals("enemy")) {
@@ -76,7 +77,14 @@ public class Player {
             }
             Charge -= 1;
         }
+    }*/
+    public int GetCharge() {
+        return Charge;
     }
+    public void SetCharge(int num) {
+        Charge = num;
+    }
+
     public void SetPosition(Pair pos) {
         position = pos;
     }

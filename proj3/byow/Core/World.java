@@ -146,24 +146,52 @@ public class World {
         }
     }
     private void MoveEnemies() {
-        for (var ent : _enemies.EntityList) {
-            int ox = _rnd.nextInt(-1, 2);
-            int oy = _rnd.nextInt(-1, 2);
-            while(!_map[ent.position.a + ox][ent.position.b + oy].description().equals("floor") && !_map[ent.position.a + ox][ent.position.b + oy].description().equals("you")) {
-                ox = _rnd.nextInt(-1, 2);
-                oy = _rnd.nextInt(-1, 2);
-            }
-            if (_map[ent.position.a + ox][ent.position.b + oy].description().equals("you")) {
-                _map[ent.position.a + ox][ent.position.b + oy] = Tileset.ENTITY;
-                _map[ent.position.a][ent.position.b] = Tileset.FLOOR;
-                ent.position = new Pair(ent.position.a + ox, ent.position.b + oy);
-                _player.Dies();
-            } else {
-                _map[ent.position.a + ox][ent.position.b + oy] = Tileset.ENTITY;
-                _map[ent.position.a][ent.position.b] = Tileset.FLOOR;
-                ent.position = new Pair(ent.position.a + ox, ent.position.b + oy);
+        if(_enemies.EntityList.size() != 0) {
+            for (Enemy.Entity ent : _enemies.EntityList) {
+                int ox = _rnd.nextInt(-1, 2);
+                int oy = _rnd.nextInt(-1, 2);
+                while (!_map[ent.position.a + ox][ent.position.b + oy].description().equals("floor") && !_map[ent.position.a + ox][ent.position.b + oy].description().equals("you")) {
+                    ox = _rnd.nextInt(-1, 2);
+                    oy = _rnd.nextInt(-1, 2);
+                }
+                if (_map[ent.position.a + ox][ent.position.b + oy].description().equals("you")) {
+                    _map[ent.position.a + ox][ent.position.b + oy] = Tileset.ENTITY;
+                    _map[ent.position.a][ent.position.b] = Tileset.FLOOR;
+                    ent.position = new Pair(ent.position.a + ox, ent.position.b + oy);
+                    _player.Dies();
+                } else {
+                    _map[ent.position.a + ox][ent.position.b + oy] = Tileset.ENTITY;
+                    _map[ent.position.a][ent.position.b] = Tileset.FLOOR;
+                    ent.position = new Pair(ent.position.a + ox, ent.position.b + oy);
+                }
             }
         }
+    }
+    public void attack() {
+        if (true) {
+            for (int i = -1; i < 2; i++) {
+                for (int j = -1; j < 2; j++) {
+                    if (_map[_player.position.a + i][_player.position.b + j].description().equals("enemy")) {
+                        //instead of detroying the enemy object, as we don't have access to that, change the tile to floor, have the enemy check its coordinates.
+                        // If it was replaced, by floor, have it destroy itself
+                        RemoveEntity(new Pair(_player.position.a + i, _player.position.b + j));
+                        _map[_player.position.a + i][_player.position.b + j] = Tileset.FLOOR;
+                    }
+                }
+            }
+            _player.SetCharge(_player.GetCharge() - 1);
+        }
+    }
+    private void RemoveEntity(Pair position) {
+        for (int i = 0; i < _enemies.EntityList.size(); i++) {
+            if ( _enemies.EntityList.get(i).position.equals(position)) {
+                _enemies.EntityList.get(i).Destroy();
+                break;
+            }
+        }
+    }
+    public Boolean CheckGameOver() {
+        return _player.IsDead();
     }
     public Player get_player() {
         return _player;
@@ -194,12 +222,18 @@ public class World {
                         wrld._map = play.ReturnMap();
                         wrld.MoveEnemies();
                         ter.renderFrame(wrld._map);
+                        if (wrld.CheckGameOver()) {
+                            System.out.println("ded lul");
+                        }
                         break;
                     case 'q':
                         play.move('a');
                         wrld._map = play.ReturnMap();
                         wrld.MoveEnemies();
                         ter.renderFrame(wrld._map);
+                        if (wrld.CheckGameOver()) {
+                            System.out.println("ded lul");
+                        }
                         break;
 
                     case 's':
@@ -207,6 +241,9 @@ public class World {
                         wrld._map = play.ReturnMap();
                         wrld.MoveEnemies();
                         ter.renderFrame(wrld._map);
+                        if (wrld.CheckGameOver()) {
+                            System.out.println("ded lul");
+                        }
                         break;
 
                     case 'd':
@@ -214,9 +251,19 @@ public class World {
                         wrld._map = play.ReturnMap();
                         wrld.MoveEnemies();
                         ter.renderFrame(wrld._map);
+                        if (wrld.CheckGameOver()) {
+                            System.out.println("ded lul");
+                        }
                         break;
-
-
+                    case 'e':
+                        wrld.attack();
+                        wrld._map = play.ReturnMap();
+                        wrld.MoveEnemies();
+                        ter.renderFrame(wrld._map);
+                        if (wrld.CheckGameOver()) {
+                            System.out.println("ded lul");
+                        }
+                        break;
                 }
             }
         }
