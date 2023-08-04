@@ -18,6 +18,7 @@ public class World {
     private List<Room> _rooms;
     private Stack<Path> _path;
     private Player _player;
+    private Enemy _enemies;
     public World (Random rnd) {
         _rnd = rnd; // not making an empty constructor bc need to be able to track seed (System.currentTimeMillis() will be used to make random seeds)
         _height = 50;
@@ -27,6 +28,7 @@ public class World {
         _rooms = new ArrayList<>();
         _path = new Stack<>();
         _player = new Player(200, 0);
+
     }
     public World (Random rnd, int width, int height) {
         _rnd = rnd;
@@ -81,6 +83,8 @@ public class World {
         //call make walls (this class)
         putWalls();
         SpawnPlayer();
+        SpawnCharges(10);
+        SpawnEnemy(10);
     }
     private void putWalls() {
         //parse map and check if floors have either floor or void around them. If void, replace with wall.
@@ -108,6 +112,31 @@ public class World {
         }
         _map[ox][oy] = Tileset.AVATAR;
         _player.SetPosition(new Pair(ox, oy));
+    }
+    private void SpawnCharges(int amount) {
+        for (int i = 0; i < amount; i++) {
+            int ox = _rnd.nextInt(_width);
+            int oy = _rnd.nextInt(_height);
+            while(!_map[ox][oy].description().equals("floor")) {
+                ox = _rnd.nextInt(_width);
+                oy = _rnd.nextInt(_height);
+            }
+            _map[ox][oy] = Tileset.CHARGE;
+        }
+    }
+
+    private void SpawnEnemy(int amount) {
+        _enemies = new Enemy();
+        for (int i = 0; i < amount; i++) {
+            int ox = _rnd.nextInt(_width);
+            int oy = _rnd.nextInt(_height);
+            while(!_map[ox][oy].description().equals("floor")) {
+                ox = _rnd.nextInt(_width);
+                oy = _rnd.nextInt(_height);
+            }
+            _map[ox][oy] = Tileset.ENTITY;
+            _enemies.AddEntity(new Pair(ox, oy));
+        }
     }
 
     public TETile[][] getMap(){

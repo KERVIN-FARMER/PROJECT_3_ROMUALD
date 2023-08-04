@@ -7,13 +7,24 @@ public class Enemy {
     TETile[][] Map;
 
     private ArrayList<Entity> EntityList;
+    /*
     public Enemy(int entityNum) {
+        EntityList = new ArrayList<>();
         for (int i = 0; i < entityNum; i++) {
             EntityList.add(new Entity());
         }
+    }*/
+    public Enemy() {
+        EntityList = new ArrayList<>();
+    }
+    public void AddEntity(Pair coord) {
+
     }
     public class Entity {
         Pair position;
+        public Entity(Pair pos) {
+            position = pos;
+        }
         private boolean CheckStatus() {//check if the entity has been killed by the player. return true if alive, else remove from the enemy list
             if(!Map[position.a][position.b].description().equals("enemy")) {
                 Destroy();
