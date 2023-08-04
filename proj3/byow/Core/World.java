@@ -191,7 +191,7 @@ public class World {
         }
     }
     public Boolean CheckGameOver() {
-        return _player.IsDead();
+        return _player.IsDead() || (_player.GetCharge() < 1 && _player.GetEnergy() < 1);
     }
     public Player get_player() {
         return _player;

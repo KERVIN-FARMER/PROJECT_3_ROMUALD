@@ -81,10 +81,12 @@ public class Player {
     public int GetCharge() {
         return Charge;
     }
+    public int GetEnergy() {
+        return Energy;
+    }
     public void SetCharge(int num) {
         Charge = num;
     }
-
     public void SetPosition(Pair pos) {
         position = pos;
     }
