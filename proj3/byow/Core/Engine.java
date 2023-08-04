@@ -2,7 +2,9 @@ package byow.Core;
 
 import byow.TileEngine.TERenderer;
 import byow.TileEngine.TETile;
+import edu.princeton.cs.algs4.StdDraw;
 
+import java.awt.*;
 import java.util.Random;
 
 public class Engine {
@@ -10,12 +12,35 @@ public class Engine {
     /* Feel free to change the width and height. */
     public static final int WIDTH = 80;
     public static final int HEIGHT = 50;
+    public static final int TILE_SIZE = 16;
+    public boolean newGame = false;
+    public boolean menuCalled = false;
 
     /**
      * Method used for exploring a fresh world. This method should handle all inputs,
      * including inputs from the main menu.
      */
     public void interactWithKeyboard() {
+        StdDraw.setCanvasSize(WIDTH * TILE_SIZE, HEIGHT * TILE_SIZE);
+        Font font = new Font("Monaco", Font.BOLD, TILE_SIZE - 2);
+        StdDraw.setFont(font);
+        StdDraw.setXscale(0, WIDTH);
+        StdDraw.setYscale(0, HEIGHT);
+        StdDraw.clear(new Color(0, 0, 0));
+        StdDraw.setPenColor(Color.WHITE);
+        StdDraw.text(40, 40, "THE GAME");
+        StdDraw.text(40, 20, "New Game: N");
+        StdDraw.text(40, 15, "Load Game: L");
+        StdDraw.text(40, 10, "Quit: Q");
+        StdDraw.show();
+        while (true) {
+            if (StdDraw.hasNextKeyTyped()) {
+                if (!menuCalled) {
+                    new Menu(StdDraw.nextKeyTyped());
+                    menuCalled = true;
+                }
+            }
+        }
     }
 
     /**
