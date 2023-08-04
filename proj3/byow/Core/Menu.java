@@ -78,7 +78,7 @@ public class Menu {
             StdDraw.setYscale(0, HEIGHT);
             StdDraw.clear(new Color(0, 0, 0));
             StdDraw.setPenColor(Color.WHITE);
-            StdDraw.text(40, 35, "Please type a seed with only numbers AND end with S/s");
+            StdDraw.text(40, 35, "Please type a seed with only numbers AND end with S or s");
             StdDraw.text(40, 25, Input);
             StdDraw.show();
         }
