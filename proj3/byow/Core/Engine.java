@@ -75,12 +75,12 @@ public class Engine {
 
         String parsedInput = parseInput(input);
         long seed = Long.parseLong(parsedInput);
-        World wrld = new World(new Random(seed), WIDTH, HEIGHT);
+        World wrld = new World(new Random(seed), WIDTH, HEIGHT, 9);
         wrld.MakeWorld();
         //this bit is just for testing purposes
-        TERenderer ter = new TERenderer();
+        /*TERenderer ter = new TERenderer();
         ter.initialize(wrld.getWidth(), wrld.getHeight());
-        ter.renderFrame(wrld.getMap());
+        ter.renderFrame(wrld.getMap());*/
         return wrld.getMap();
     }
     private String parseInput(String input) {

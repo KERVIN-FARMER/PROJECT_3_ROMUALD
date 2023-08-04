@@ -7,12 +7,12 @@ import java.util.Queue;
 // and seeds and tracking/restitution of games
 public class InputTracker {
     private long _seed;
-    private Queue<Character> _inputs;
+    private String _inputs;
     public InputTracker (long seed) {
         _seed = seed;
-        _inputs = new ArrayDeque<>();
+        _inputs = "";
     }
-    public InputTracker (long seed, Queue<Character> inputs) {
+    public InputTracker (long seed, String inputs) {
         _inputs = inputs;
         _seed = seed;
     }

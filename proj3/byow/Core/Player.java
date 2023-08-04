@@ -19,7 +19,7 @@ public class Player {
         position = new Pair (0,0);
     }
     public Boolean move(char dir) {
-        //takes in a direction to move in and  try to move. I player was able to move, update position, return true
+        //takes in a direction to move in and  try to move. If player was able to move, update position, return true
         switch (dir) {
             case 'W', 'w':
                 return checkDir(new Pair(position.a, position.b + 1));
@@ -63,8 +63,9 @@ public class Player {
         return false;
     }
 
+    /* moving this to the world class
     public void attack() {
-        if (Charge > 0) {
+        if (true) {
             for (int i = -1; i < 2; i++) {
                 for (int j = -1; j < 2; j++) {
                     if (Map[position.a + i][position.b].description().equals("enemy")) {
@@ -76,6 +77,15 @@ public class Player {
             }
             Charge -= 1;
         }
+    }*/
+    public int GetCharge() {
+        return Charge;
+    }
+    public int GetEnergy() {
+        return Energy;
+    }
+    public void SetCharge(int num) {
+        Charge = num;
     }
     public void SetPosition(Pair pos) {
         position = pos;

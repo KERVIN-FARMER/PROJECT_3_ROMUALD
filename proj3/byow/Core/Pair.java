@@ -7,4 +7,7 @@ public class Pair {
         a = _a;
         b = _b;
     }
+    public Boolean equals(Pair o) {
+        return a == o.a && b == o.b;
+    }
 }
