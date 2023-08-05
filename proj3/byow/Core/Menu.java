@@ -74,7 +74,7 @@ public class Menu {
             StdDraw.setYscale(0, HEIGHT);
             StdDraw.clear(Color.BLACK);
             StdDraw.setPenColor(Color.WHITE);
-            StdDraw.text(40, 35, "Please type a seed with only numbers AND end with S or s");
+            StdDraw.text(40, 35, "Please type a seed with only numbers and end with S or s");
             drawInputBoard("");
             while (true) {
                 if (StdDraw.hasNextKeyTyped()) {
@@ -92,7 +92,7 @@ public class Menu {
   
         public void drawInputBoard(String Input) {
             StdDraw.clear(Color.black);
-            StdDraw.text(40, 35, "Please type a seed with only numbers AND end with S or s");
+            StdDraw.text(40, 35, "Please type a seed with only numbers and end with S or s");
             StdDraw.text(40, 25, Input);
             StdDraw.show();
         }
