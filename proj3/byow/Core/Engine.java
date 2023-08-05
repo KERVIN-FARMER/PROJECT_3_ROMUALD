@@ -5,7 +5,11 @@ import byow.TileEngine.TETile;
 import edu.princeton.cs.algs4.StdDraw;
 
 import java.awt.*;
+import java.io.File;
 import java.util.Random;
+
+import static byow.Core.Utils.readContentsAsString;
+import static byow.Core.Utils.writeContents;
 
 public class Engine {
     TERenderer ter = new TERenderer();
@@ -15,6 +19,7 @@ public class Engine {
     public static final int TILE_SIZE = 16;
     public boolean newGame = false;
     public boolean menuCalled = false;
+    public String savedInputs = "";
 
     /**
      * Method used for exploring a fresh world. This method should handle all inputs,
@@ -22,16 +27,19 @@ public class Engine {
      */
     public void interactWithKeyboard() {
         StdDraw.setCanvasSize(WIDTH * TILE_SIZE, HEIGHT * TILE_SIZE);
-        Font font = new Font("Monaco", Font.BOLD, TILE_SIZE - 2);
+        Font font = new Font("Monaco", Font.BOLD, TILE_SIZE * 3);
         StdDraw.setFont(font);
         StdDraw.setXscale(0, WIDTH);
         StdDraw.setYscale(0, HEIGHT);
         StdDraw.clear(new Color(0, 0, 0));
         StdDraw.setPenColor(Color.WHITE);
-        StdDraw.text(40, 40, "THE GAME");
-        StdDraw.text(40, 20, "New Game: N");
-        StdDraw.text(40, 15, "Load Game: L");
-        StdDraw.text(40, 10, "Quit: Q");
+        StdDraw.text(40, 40, "We procrastinated :");
+        StdDraw.text(40, 35, "THE GAME!!1!");
+        font = new Font("Monaco", Font.BOLD, TILE_SIZE + 4 );
+        StdDraw.setFont(font);
+        StdDraw.text(40, 30, "New Game (N)");
+        StdDraw.text(40, 25, "Load Game (L)");
+        StdDraw.text(40, 10, "Quit (Q)");
         StdDraw.show();
         while (true) {
             if (StdDraw.hasNextKeyTyped()) {
@@ -73,17 +81,44 @@ public class Engine {
         // See proj3.byow.InputDemo for a demo of how you can make a nice clean interface
         // that works for many different input types.
 
-        String parsedInput = parseInput(input);
-        long seed = Long.parseLong(parsedInput);
-        World wrld = new World(new Random(seed), WIDTH, HEIGHT, 9);
-        wrld.MakeWorld();
-        //this bit is just for testing purposes
-        /*
+        if (input.charAt(0) == 'n' || input.charAt(0) == 'N') {
+           // String parsedInput = parseInput(input);
+            String parsedLong = "";
+            int i = 1;
+            while (input.charAt(i) != 'S' && input.charAt(i) != 's') {
+                parsedLong += input.charAt(i);
+                i++;
+            }
+            i++;
+            long seed = Long.parseLong(parsedLong);
+            World wrld = new World(new Random(seed), WIDTH, HEIGHT, 9);
+            wrld.MakeWorld();
+            while (i < input.length()) {
+                if ((input.charAt(i) == ':' && input.charAt(i + 1) == 'q') || (input.charAt(i) == ':' && input.charAt(i + 1) == 'Q')) {
+                    String saveString = "";
+                    int j = 0;
+                    while (input.charAt(j) != ':') {
+                        saveString += input.charAt(j);
+                        j++;
+                    }
+                    Saving(saveString);
+                    return null;
+                } else {
+                    wrld.ProcessInput(input.charAt(i));
+                }
+                i++;
+            }
+            //then going to have to parse for other inputs
+            //this bit is just for testing purposes
+
         TERenderer ter = new TERenderer();
         ter.initialize(wrld.getWidth(), wrld.getHeight());
-        ter.renderFrame(wrld.getMap());*/
-        return wrld.getMap();
+        ter.renderFrame(wrld.getMap());
+            return wrld.getMap();
+        }
+        return null;
     }
+    //this method is from an earlier version of the project, not in use noz
     private String parseInput(String input) {
         String res = "";
         int i = 1;
@@ -103,16 +138,35 @@ public class Engine {
         wrld.MakeWorld();
         ter.renderFrame(wrld.getMap());
     }*/
-    public void startGame(World wrld) {
-        Game game = new Game(wrld);
+    public void startGame(World wrld, Long seed) {
+        Game game = new Game(wrld, seed);
         game.PlayGame();
+    }
+    public String readSaveFile() {
+        if (Utils.join(Menu.CWD, "save.txt").exists()) {
+            return readContentsAsString(Utils.join(Menu.CWD, "save.txt"));
+        } else {
+            return "";
+        }
+    }
+    public void Saving(String input) {
+        File oldGame = Utils.join(Menu.CWD, "save.txt");
+        writeContents(oldGame, input);
+    }
+    public static void validateNumArgs(String cmd, String[] args, int n) {
+        if (args.length != n) {
+            throw new RuntimeException(
+                    String.format("Invalid number of arguments for: %s.", cmd));
+        }
     }
     public class Game {
         //internal class which will generate and play games
         public World world;
+        public Long Seed;
 
-        public Game(World wrld) {
+        public Game(World wrld, Long seed) {
             world = wrld;
+            Seed = seed;
         }
         public void PlayGame () {
             TERenderer ter = new TERenderer();
@@ -120,63 +174,90 @@ public class Engine {
             world.MakeWorld();
             ter.renderFrame(world.getMap());
             Player play = world.get_player();
+            boolean StopGame = false;
 
-            while (true) {
+            while (!StopGame) {
                 if (StdDraw.hasNextKeyTyped()) {
                     switch (StdDraw.nextKeyTyped()) {
                         case 'w', 'W':
+                            savedInputs += 'w';
                             if (play.move('w')) {
                                 world.SetMap(play.ReturnMap());
                                 world.MoveEnemies();
                                 ter.renderFrame(world.getMap());
                                 if (world.CheckGameOver()) {
                                     System.out.println("ded lul");
+                                    StopGame = true;
                                 }
                             }
                             break;
                         case 'a', 'A':
+                            savedInputs += 'a';
                             if (play.move('a')) {
                                 world.SetMap(play.ReturnMap());
                                 world.MoveEnemies();
                                 ter.renderFrame(world.getMap());
                                 if (world.CheckGameOver()) {
                                     System.out.println("ded lul");
+                                    StopGame = true;
                                 }
                             }
                             break;
 
                         case 's', 'S':
+                            savedInputs += 's';
                             if (play.move('s')) {
                                 world.SetMap(play.ReturnMap());
                                 world.MoveEnemies();
                                 ter.renderFrame(world.getMap());
                                 if (world.CheckGameOver()) {
                                     System.out.println("ded lul");
+                                    StopGame = true;
                                 }
                             }
                             break;
 
                         case 'd', 'D':
+                            savedInputs += 'd';
                             if (play.move('d')) {
                                 world.SetMap(play.ReturnMap());
                                 world.MoveEnemies();
                                 ter.renderFrame(world.getMap());
                                 if (world.CheckGameOver()) {
                                     System.out.println("ded lul");
+                                    StopGame = true;
                                 }
                             }
                             break;
                         case 'e':
+                            savedInputs += 'e';
                             world.attack();
                             world.SetMap(play.ReturnMap());
                             world.MoveEnemies();
                             ter.renderFrame(world.getMap());
                             if (world.CheckGameOver()) {
                                 System.out.println("ded lul");
+                                StopGame = true;
+                            }
+                            break;
+                        case ':':
+                            while (!StdDraw.hasNextKeyTyped()) {
+
+                            }
+                            if (StdDraw.nextKeyTyped() == 'q' || StdDraw.nextKeyTyped() == 'Q') {
+                                Saving("s" + Seed + "n" + savedInputs);
+                                StopGame = true;
                             }
                             break;
                     }
                 }
+            }
+            //TODO: endGame
+            while (!StdDraw.hasNextKeyTyped()) {
+
+            }
+            if (StdDraw.nextKeyTyped() == 'n' || StdDraw.nextKeyTyped() == 'N') {
+                interactWithKeyboard();
             }
         }
     }

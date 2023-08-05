@@ -209,6 +209,44 @@ public class World {
     public void SetMap(TETile[][] map) {
         _map = map;
     }
+    public void ProcessInput(Character c) {
+        switch (c) {
+            case 'w', 'W':
+                if (!_player.IsDead()) {
+                    _player.move('w');
+                    _map = _player.ReturnMap();
+                    MoveEnemies();
+                }
+                break;
+            case 'a', 'A':
+                if (!_player.IsDead()) {
+                    _player.move('a');
+                    _map = _player.ReturnMap();
+                    MoveEnemies();
+                }
+                break;
+            case 's', 'S':
+                if (!_player.IsDead()) {
+                    _player.move('s');
+                    _map = _player.ReturnMap();
+                    MoveEnemies();
+                }
+                break;
+            case 'd', 'D':
+                if (!_player.IsDead()) {
+                    _player.move('d');
+                    _map = _player.ReturnMap();
+                    MoveEnemies();
+                }
+                break;
+            case 'e', 'E':
+                if (!_player.IsDead()) {
+                    attack();
+                    MoveEnemies();
+                }
+                break;
+        }
+    }
     public static void main(String[] args) {
         World wrld = new World(new Random(), 80, 50, 10);
         TERenderer ter = new TERenderer();
