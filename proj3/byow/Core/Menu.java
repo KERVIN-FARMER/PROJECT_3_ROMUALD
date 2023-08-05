@@ -35,15 +35,15 @@ public class Menu {
                 case 'N', 'n':
                     //drawFrame("N");
                     new_Game();
-                    System.out.println("N");
                     break;
                 case 'L', 'l':
-                    load_Game();
-                    System.out.println("L");
+                    Engine engine = new Engine();
+                    engine.LoadSave();
                     break;
 
                 case 'Q', 'q':
                     System.out.println("Q");
+                    StdDraw.clear(Color.BLACK);
                     return;
 
                 default:
@@ -101,47 +101,48 @@ public class Menu {
             Engine engine = new Engine();
             long Seed = Long.parseLong(seed);
             World world = new World(new Random(Seed));
+            world.MakeWorld();
             engine.startGame(world, Seed);
             //engine.interactWithInputString('N' + seed + 's');
         }
-
+/*
         public void load_Game() {
         }
 
-//        /** This is a Problematic function */
-//        public boolean inPut() {
-//            String a = "";
-//            while (true) {
-//                if (StdDraw.hasNextKeyTyped()) {
-//                    if (StdDraw.nextKeyTyped() == ':') {
-//                        a += StdDraw.nextKeyTyped();
-//                        if (StdDraw.nextKeyTyped() == 'Q' || StdDraw.nextKeyTyped() == 'q') {
-//                            a += StdDraw.nextKeyTyped();
-//                            return true;
-//                        } else {
-//                            break;
-//                        }
-//                    }
-//                }
-//            }
-//            return false;
-//        }
-        public void quit() {
-//            if (inPut()) {
-////                setupPersistence();
-//                File oldFile = new File("Old.txt");
-//                if (!oldFile.exists()) {
-//                    try {
-//                        oldFile.createNewFile();
-//                        System.exit(0);
-//                    } catch (IOException e) {
-//                        throw new RuntimeException(e);
-//                    }
-//                } else {
-//                }
-//            }
+       // This is a Problematic function
+        public boolean inPut() {
+            String a = "";
+            while (true) {
+                if (StdDraw.hasNextKeyTyped()) {
+                    if (StdDraw.nextKeyTyped() == ':') {
+                        a += StdDraw.nextKeyTyped();
+                        if (StdDraw.nextKeyTyped() == 'Q' || StdDraw.nextKeyTyped() == 'q') {
+                            a += StdDraw.nextKeyTyped();
+                            return true;
+                        } else {
+                            break;
+                        }
+                    }
+                }
+            }
+            return false;
         }
-
+        public void quit() {
+            if (inPut()) {
+                setupPersistence();
+                File oldFile = new File("Old.txt");
+                if (!oldFile.exists()) {
+                    try {
+                        oldFile.createNewFile();
+                        System.exit(0);
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
+                } else {
+                }
+            }
+        }
+*/
     /** write m
      * d */
         public String readSaveFile() {

@@ -115,7 +115,7 @@ public class Engine {
             }
             i++;
             long seed = Long.parseLong(parsedLong);
-            World wrld = new World(new Random(seed), WIDTH, HEIGHT, 9);
+            World wrld = new World(new Random(seed));
             wrld.MakeWorld();
             while (i < input.length()) {
                 if ((input.charAt(i) == ':' && input.charAt(i + 1) == 'q') || (input.charAt(i) == ':' && input.charAt(i + 1) == 'Q')) {
@@ -135,9 +135,10 @@ public class Engine {
             //then going to have to parse for other inputs
             //this bit is just for testing purposes
 
-        TERenderer ter = new TERenderer();
-        ter.initialize(wrld.getWidth(), wrld.getHeight());
-        ter.renderFrame(wrld.getMap());
+            TERenderer ter = new TERenderer();
+            ter.initialize(wrld.getWidth(), wrld.getHeight());
+            ter.renderFrame(wrld.getMap());
+
             return wrld.getMap();
         }
         return null;
@@ -183,6 +184,29 @@ public class Engine {
                     String.format("Invalid number of arguments for: %s.", cmd));
         }
     }
+    public void LoadSave() {
+        String input = readSaveFile();
+
+        // String parsedInput = parseInput(input);
+        String parsedLong = "";
+        int i = 1;
+        while (input.charAt(i) != 'S' && input.charAt(i) != 's') {
+            parsedLong += input.charAt(i);
+            i++;
+        }
+        i++;
+        long seed = Long.parseLong(parsedLong);
+        World wrld = new World(new Random(seed), WIDTH, HEIGHT, 9);
+        wrld.MakeWorld();
+        String savedInputs = "";
+        while (i < input.length()) {
+            wrld.ProcessInput(input.charAt(i));
+            savedInputs += input.charAt(i);
+            i++;
+        }
+        Game loaded = new Game(wrld, seed, savedInputs);
+        loaded.PlayGame();
+    }
     public class Game {
         //internal class which will generate and play games
         public World world;
@@ -192,10 +216,15 @@ public class Engine {
             world = wrld;
             Seed = seed;
         }
+        public Game(World wrld, Long seed, String SavedInputs) {
+            world = wrld;
+            Seed = seed;
+            savedInputs = SavedInputs;
+        }
         public void PlayGame () {
             TERenderer ter = new TERenderer();
             ter.initialize(world.getWidth(), world.getHeight());
-            world.MakeWorld();
+            //world.MakeWorld();
             ter.renderFrame(world.getMap());
             Player play = world.get_player();
             boolean StopGame = false;
@@ -269,7 +298,7 @@ public class Engine {
 
                             }
                             if (StdDraw.nextKeyTyped() == 'q' || StdDraw.nextKeyTyped() == 'Q') {
-                                Saving("s" + Seed + "n" + savedInputs);
+                                Saving("n" + Seed + "s" + savedInputs);
                                 StopGame = true;
                             }
                             break;
