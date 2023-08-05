@@ -145,12 +145,16 @@ public class Menu {
 
     /** write m
      * d */
-        public String readFile(File IDK) {
-            return readContentsAsString(IDK);
+        public String readSaveFile() {
+            if (Utils.join(CWD, "save").exists()) {
+                return readContentsAsString(Utils.join(CWD, "save"));
+            } else {
+                return "";
+            }
         }
-        public void Saving(String seed) {
-            File oldGame = Utils.join(CWD, seed);
-            writeContents(oldGame, seed);
+        public void Saving(String input) {
+            File oldGame = Utils.join(CWD, "save");
+            writeContents(oldGame, input);
         }
         public static void validateNumArgs(String cmd, String[] args, int n) {
             if (args.length != n) {
