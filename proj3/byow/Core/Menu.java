@@ -7,13 +7,19 @@ import java.awt.*;
 import java.io.File;
 import java.io.IOException;
 
+import static byow.Core.Utils.*;
+
 public class Menu {
         /** Build Menu*/
         public static final int WIDTH = 80;
         public static final int HEIGHT = 50;
         public static final int TILE_SIZE = 16;
+        /** Changes start from here*/
+        /** Current Working Directory. */
+        static final File CWD = new File(".");
 
-
+//        /** Main metadata folder. */
+//        static final File proj3 = Utils.join(CWD, ".proj3");
 
         public Menu(char IDK) {
             StdDraw.setCanvasSize(WIDTH * 16, HEIGHT * 16);
@@ -96,6 +102,7 @@ public class Menu {
         public void load_Game() {
         }
 
+        /** This is a Problematic function */
         public boolean inPut() {
             String a = "";
             while (true) {
@@ -115,16 +122,33 @@ public class Menu {
         }
         public void quit() {
             if (inPut()) {
-                File file = new File("Old.txt");
-                if (!file.exists()) {
+//                setupPersistence();
+                File oldFile = new File("Old.txt");
+                if (!oldFile.exists()) {
                     try {
-                        file.createNewFile();
+                        oldFile.createNewFile();
                         System.exit(0);
                     } catch (IOException e) {
                         throw new RuntimeException(e);
                     }
                 } else {
                 }
+            }
+        }
+
+    /** write m
+     * d */
+        public String readFile(File IDK) {
+            return readContentsAsString(IDK);
+        }
+        public void Saving(String seed) {
+            File oldGame = Utils.join(CWD, seed);
+            writeContents(oldGame, seed);
+        }
+        public static void validateNumArgs(String cmd, String[] args, int n) {
+            if (args.length != n) {
+                throw new RuntimeException(
+                        String.format("Invalid number of arguments for: %s.", cmd));
             }
         }
     }
