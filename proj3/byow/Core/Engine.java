@@ -78,7 +78,8 @@ public class Engine {
         World wrld = new World(new Random(seed), WIDTH, HEIGHT, 9);
         wrld.MakeWorld();
         //this bit is just for testing purposes
-        /*TERenderer ter = new TERenderer();
+        /*
+        TERenderer ter = new TERenderer();
         ter.initialize(wrld.getWidth(), wrld.getHeight());
         ter.renderFrame(wrld.getMap());*/
         return wrld.getMap();
@@ -102,4 +103,81 @@ public class Engine {
         wrld.MakeWorld();
         ter.renderFrame(wrld.getMap());
     }*/
+    public void startGame(World wrld) {
+        Game game = new Game(wrld);
+        game.PlayGame();
+    }
+    public class Game {
+        //internal class which will generate and play games
+        public World world;
+
+        public Game(World wrld) {
+            world = wrld;
+        }
+        public void PlayGame () {
+            TERenderer ter = new TERenderer();
+            ter.initialize(world.getWidth(), world.getHeight());
+            world.MakeWorld();
+            ter.renderFrame(world.getMap());
+            Player play = world.get_player();
+
+            while (true) {
+                if (StdDraw.hasNextKeyTyped()) {
+                    switch (StdDraw.nextKeyTyped()) {
+                        case 'w', 'W':
+                            if (play.move('w')) {
+                                world.SetMap(play.ReturnMap());
+                                world.MoveEnemies();
+                                ter.renderFrame(world.getMap());
+                                if (world.CheckGameOver()) {
+                                    System.out.println("ded lul");
+                                }
+                            }
+                            break;
+                        case 'a', 'A':
+                            if (play.move('a')) {
+                                world.SetMap(play.ReturnMap());
+                                world.MoveEnemies();
+                                ter.renderFrame(world.getMap());
+                                if (world.CheckGameOver()) {
+                                    System.out.println("ded lul");
+                                }
+                            }
+                            break;
+
+                        case 's', 'S':
+                            if (play.move('s')) {
+                                world.SetMap(play.ReturnMap());
+                                world.MoveEnemies();
+                                ter.renderFrame(world.getMap());
+                                if (world.CheckGameOver()) {
+                                    System.out.println("ded lul");
+                                }
+                            }
+                            break;
+
+                        case 'd', 'D':
+                            if (play.move('d')) {
+                                world.SetMap(play.ReturnMap());
+                                world.MoveEnemies();
+                                ter.renderFrame(world.getMap());
+                                if (world.CheckGameOver()) {
+                                    System.out.println("ded lul");
+                                }
+                            }
+                            break;
+                        case 'e':
+                            world.attack();
+                            world.SetMap(play.ReturnMap());
+                            world.MoveEnemies();
+                            ter.renderFrame(world.getMap());
+                            if (world.CheckGameOver()) {
+                                System.out.println("ded lul");
+                            }
+                            break;
+                    }
+                }
+            }
+        }
+    }
 }
