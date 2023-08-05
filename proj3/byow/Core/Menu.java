@@ -43,9 +43,8 @@ public class Menu {
                     break;
 
                 case 'Q', 'q':
-                    quit();
                     System.out.println("Q");
-                    break;
+                    return;
 
                 default:
                     System.out.println("No Such Commands Exists");
@@ -102,7 +101,7 @@ public class Menu {
             Engine engine = new Engine();
             long Seed = Long.parseLong(seed);
             World world = new World(new Random(Seed));
-            engine.startGame(world);
+            engine.startGame(world, Seed);
             //engine.interactWithInputString('N' + seed + 's');
         }
 
@@ -146,14 +145,14 @@ public class Menu {
     /** write m
      * d */
         public String readSaveFile() {
-            if (Utils.join(CWD, "save").exists()) {
-                return readContentsAsString(Utils.join(CWD, "save"));
+            if (Utils.join(CWD, "save.txt").exists()) {
+                return readContentsAsString(Utils.join(CWD, "save.txt"));
             } else {
                 return "";
             }
         }
         public void Saving(String input) {
-            File oldGame = Utils.join(CWD, "save");
+            File oldGame = Utils.join(CWD, "save.txt");
             writeContents(oldGame, input);
         }
         public static void validateNumArgs(String cmd, String[] args, int n) {
