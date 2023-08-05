@@ -11,20 +11,23 @@ import java.util.Random;
 
 public class Menu {
         /** Build Menu*/
-
-        /** The width of the window of this game. */
-        private int width;
-        /** The height of the window of this game. */
-        private int height;
         public static final int WIDTH = 80;
         public static final int HEIGHT = 50;
         public static final int TILE_SIZE = 16;
 
 
+
         public Menu(char IDK) {
+            StdDraw.setCanvasSize(WIDTH * 16, HEIGHT * 16);
+            Font font = new Font("Monaco", Font.BOLD, 30);
+            StdDraw.setFont(font);
+            StdDraw.setXscale(0, WIDTH);
+            StdDraw.setYscale(0, HEIGHT);
+            StdDraw.clear(Color.BLACK);
+            StdDraw.enableDoubleBuffering();
             switch (IDK) {
                 case 'N', 'n':
-                    drawInputBoard("N");
+                    drawFrame("N");
                     new_Game();
                     System.out.println("N");
                     break;
@@ -44,16 +47,17 @@ public class Menu {
             }
         }
 
-//        public void drawFrame(String s) {
-//            /* Take the input string S and display it at the center of the screen,
-//             * with the pen settings given below. */
-//            StdDraw.clear(Color.BLACK);
-//            StdDraw.setPenColor(Color.WHITE);
-//            Font fontBig = new Font("Monaco", Font.BOLD, 30);
-//            StdDraw.setFont(fontBig);
-//            StdDraw.text(this.width / 2, this.height / 2, s);
-//            StdDraw.show();
-//        }
+        public void drawFrame(String s) {
+            /* Take the input string S and display it at the center of the screen,
+             * with the pen settings given below. */
+            StdDraw.clear(Color.BLACK);
+            StdDraw.setPenColor(Color.WHITE);
+            Font fontBig = new Font("Monaco", Font.BOLD, 30);
+            StdDraw.setFont(fontBig);
+            StdDraw.text(40, 35, "Please type a seed with only numbers AND end with S or s");
+            StdDraw.text(WIDTH / 2, HEIGHT / 2, s);
+            StdDraw.show();
+        }
 
         public String solicitNCharsInput() {
             String a = "";
@@ -78,7 +82,7 @@ public class Menu {
             }
             return a;
         }
-
+  
         public void drawInputBoard(String Input) {
             StdDraw.clear(Color.black);
             StdDraw.text(40, 35, "Please type a seed with only numbers AND end with S or s");
