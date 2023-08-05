@@ -209,6 +209,9 @@ public class World {
     public void SetMap(TETile[][] map) {
         _map = map;
     }
+    public Random getRandom() {
+        return _rnd;
+    }
     public void ProcessInput(Character c) {
         switch (c) {
             case 'w', 'W':
