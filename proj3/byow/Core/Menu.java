@@ -27,7 +27,7 @@ public class Menu {
             StdDraw.enableDoubleBuffering();
             switch (IDK) {
                 case 'N', 'n':
-                    drawFrame("N");
+                    //drawFrame("N");
                     new_Game();
                     System.out.println("N");
                     break;
@@ -69,6 +69,7 @@ public class Menu {
             StdDraw.clear(Color.BLACK);
             StdDraw.setPenColor(Color.WHITE);
             StdDraw.text(40, 35, "Please type a seed with only numbers AND end with S or s");
+            drawInputBoard("");
             while (true) {
                 if (StdDraw.hasNextKeyTyped()) {
                     char temp = StdDraw.nextKeyTyped();
