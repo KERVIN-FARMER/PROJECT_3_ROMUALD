@@ -10,6 +10,8 @@ import java.util.Random;
 
 import static byow.Core.Utils.readContentsAsString;
 import static byow.Core.Utils.writeContents;
+import static edu.princeton.cs.algs4.StdDraw.*;
+
 
 public class Engine {
     TERenderer ter = new TERenderer();
@@ -49,6 +51,28 @@ public class Engine {
                 }
             }
         }
+    }
+
+
+    /** Mouse Moving HUD */
+    public void mouseHUD(TETile[][] world) {
+        double x = mouseX();
+        double y = mouseY();
+        StdDraw.setPenColor(Color.CYAN);
+        if (x < 10) {
+            textRight(x, y, world[(int) x][(int) y].description());
+        } else {
+            textLeft(x, y, world[(int) x][(int) y].description());
+        }
+    }
+
+    /** Title HUD */
+    public void hud(TETile[][] world) {
+        int x = world.length;
+        int y = world[x].length;
+        text(x/10, 9*y/10, "Energy:");
+        text(x/10, 8*y/10, "Charge:");
+        text(x/2, 17*y/20, "Tile:");
     }
 
     /**

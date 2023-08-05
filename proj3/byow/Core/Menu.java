@@ -108,38 +108,38 @@ public class Menu {
         public void load_Game() {
         }
 
-        /** This is a Problematic function */
-        public boolean inPut() {
-            String a = "";
-            while (true) {
-                if (StdDraw.hasNextKeyTyped()) {
-                    if (StdDraw.nextKeyTyped() == ':') {
-                        a += StdDraw.nextKeyTyped();
-                        if (StdDraw.nextKeyTyped() == 'Q' || StdDraw.nextKeyTyped() == 'q') {
-                            a += StdDraw.nextKeyTyped();
-                            return true;
-                        } else {
-                            break;
-                        }
-                    }
-                }
-            }
-            return false;
-        }
+//        /** This is a Problematic function */
+//        public boolean inPut() {
+//            String a = "";
+//            while (true) {
+//                if (StdDraw.hasNextKeyTyped()) {
+//                    if (StdDraw.nextKeyTyped() == ':') {
+//                        a += StdDraw.nextKeyTyped();
+//                        if (StdDraw.nextKeyTyped() == 'Q' || StdDraw.nextKeyTyped() == 'q') {
+//                            a += StdDraw.nextKeyTyped();
+//                            return true;
+//                        } else {
+//                            break;
+//                        }
+//                    }
+//                }
+//            }
+//            return false;
+//        }
         public void quit() {
-            if (inPut()) {
-//                setupPersistence();
-               File oldFile = new File("save.txt");
-                if (!oldFile.exists()) {
-                    try {
-                        oldFile.createNewFile();
-                        System.exit(0);
-                    } catch (IOException e) {
-                        throw new RuntimeException(e);
-                    }
-                } else {
-                }
-            }
+//            if (inPut()) {
+////                setupPersistence();
+//                File oldFile = new File("Old.txt");
+//                if (!oldFile.exists()) {
+//                    try {
+//                        oldFile.createNewFile();
+//                        System.exit(0);
+//                    } catch (IOException e) {
+//                        throw new RuntimeException(e);
+//                    }
+//                } else {
+//                }
+//            }
         }
 
     /** write m
