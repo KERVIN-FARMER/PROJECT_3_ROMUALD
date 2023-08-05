@@ -1,11 +1,13 @@
 package byow.Core;
 
+import byow.TileEngine.TETile;
 import com.github.javaparser.utils.ProjectRoot;
 import edu.princeton.cs.algs4.StdDraw;
 
 import java.awt.*;
 import java.io.File;
 import java.io.IOException;
+import java.util.Random;
 
 public class Menu {
         /** Build Menu*/
@@ -59,13 +61,20 @@ public class Menu {
 
         public String solicitNCharsInput() {
             String a = "";
+            StdDraw.setCanvasSize(WIDTH * TILE_SIZE, HEIGHT * TILE_SIZE);
+            Font font = new Font("Monaco", Font.BOLD, TILE_SIZE - 2);
+            StdDraw.setFont(font);
+            StdDraw.setXscale(0, WIDTH);
+            StdDraw.setYscale(0, HEIGHT);
+            StdDraw.clear(Color.BLACK);
+            StdDraw.setPenColor(Color.WHITE);
+            StdDraw.text(40, 35, "Please type a seed with only numbers AND end with S or s");
             while (true) {
                 if (StdDraw.hasNextKeyTyped()) {
                     char temp = StdDraw.nextKeyTyped();
                     if (temp != 'S' && temp != 's') {
                         a += temp;
-                        drawFrame('N' + a);
-//                        drawInputBoard('N' + a);
+                        drawInputBoard( a );
                     } else {
                         break;
                     }
@@ -73,24 +82,21 @@ public class Menu {
             }
             return a;
         }
-
-//        public void drawInputBoard(String Input) {
-//            StdDraw.setCanvasSize(WIDTH * TILE_SIZE, HEIGHT * TILE_SIZE);
-//            Font font = new Font("Monaco", Font.BOLD, TILE_SIZE - 2);
-//            StdDraw.setFont(font);
-//            StdDraw.setXscale(0, WIDTH);
-//            StdDraw.setYscale(0, HEIGHT);
-//            StdDraw.clear(new Color(0, 0, 0));
-//            StdDraw.setPenColor(Color.WHITE);
-//            StdDraw.text(40, 35, "Please type a seed with only numbers AND end with S or s");
-//            StdDraw.text(40, 25, Input);
-//            StdDraw.show();
-//        }
+  
+        public void drawInputBoard(String Input) {
+            StdDraw.clear(Color.black);
+            StdDraw.text(40, 35, "Please type a seed with only numbers AND end with S or s");
+            StdDraw.text(40, 25, Input);
+            StdDraw.show();
+        }
 
         public void new_Game() {
             String seed = solicitNCharsInput();
             Engine engine = new Engine();
-            engine.interactWithInputString('N' + seed + 'S');
+            long Seed = Long.parseLong(seed);
+            World world = new World(new Random(Seed));
+            engine.startGame(world);
+            //engine.interactWithInputString('N' + seed + 's');
         }
 
         public void load_Game() {
