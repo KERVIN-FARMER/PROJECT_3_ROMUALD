@@ -145,7 +145,7 @@ public class World {
             _enemies.AddEntity(new Pair(ox, oy));
         }
     }
-    private void MoveEnemies() {
+    public void MoveEnemies() {
         if(_enemies.EntityList.size() != 0) {
             for (Enemy.Entity ent : _enemies.EntityList) {
                 int ox = _rnd.nextInt(-1, 2);
@@ -168,7 +168,7 @@ public class World {
         }
     }
     public void attack() {
-        if (true) {
+        if (_player.GetCharge() > 0) {
             for (int i = -1; i < 2; i++) {
                 for (int j = -1; j < 2; j++) {
                     if (_map[_player.position.a + i][_player.position.b + j].description().equals("enemy")) {
@@ -205,6 +205,9 @@ public class World {
     }
     public int getWidth() {
         return _width;
+    }
+    public void SetMap(TETile[][] map) {
+        _map = map;
     }
     public static void main(String[] args) {
         World wrld = new World(new Random(), 80, 50, 10);
