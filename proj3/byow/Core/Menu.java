@@ -9,13 +9,19 @@ import java.io.File;
 import java.io.IOException;
 import java.util.Random;
 
+import static byow.Core.Utils.*;
+
 public class Menu {
         /** Build Menu*/
         public static final int WIDTH = 80;
         public static final int HEIGHT = 50;
         public static final int TILE_SIZE = 16;
+        /** Changes start from here*/
+        /** Current Working Directory. */
+        static final File CWD = new File(".");
 
-
+//        /** Main metadata folder. */
+//        static final File proj3 = Utils.join(CWD, ".proj3");
 
         public Menu(char IDK) {
             StdDraw.setCanvasSize(WIDTH * 16, HEIGHT * 16);
@@ -27,7 +33,7 @@ public class Menu {
             StdDraw.enableDoubleBuffering();
             switch (IDK) {
                 case 'N', 'n':
-                    drawFrame("N");
+                    //drawFrame("N");
                     new_Game();
                     System.out.println("N");
                     break;
@@ -37,9 +43,8 @@ public class Menu {
                     break;
 
                 case 'Q', 'q':
-                    quit();
                     System.out.println("Q");
-                    break;
+                    return;
 
                 default:
                     System.out.println("No Such Commands Exists");
@@ -68,7 +73,8 @@ public class Menu {
             StdDraw.setYscale(0, HEIGHT);
             StdDraw.clear(Color.BLACK);
             StdDraw.setPenColor(Color.WHITE);
-            StdDraw.text(40, 35, "Please type a seed with only numbers AND end with S or s");
+            StdDraw.text(40, 35, "Please type a seed with only numbers and end with S or s");
+            drawInputBoard("");
             while (true) {
                 if (StdDraw.hasNextKeyTyped()) {
                     char temp = StdDraw.nextKeyTyped();
@@ -85,7 +91,7 @@ public class Menu {
   
         public void drawInputBoard(String Input) {
             StdDraw.clear(Color.black);
-            StdDraw.text(40, 35, "Please type a seed with only numbers AND end with S or s");
+            StdDraw.text(40, 35, "Please type a seed with only numbers and end with S or s");
             StdDraw.text(40, 25, Input);
             StdDraw.show();
         }
@@ -95,42 +101,64 @@ public class Menu {
             Engine engine = new Engine();
             long Seed = Long.parseLong(seed);
             World world = new World(new Random(Seed));
-            engine.startGame(world);
+            engine.startGame(world, Seed);
             //engine.interactWithInputString('N' + seed + 's');
         }
 
         public void load_Game() {
         }
 
-        public boolean inPut() {
-            String a = "";
-            while (true) {
-                if (StdDraw.hasNextKeyTyped()) {
-                    if (StdDraw.nextKeyTyped() == ':') {
-                        a += StdDraw.nextKeyTyped();
-                        if (StdDraw.nextKeyTyped() == 'Q' || StdDraw.nextKeyTyped() == 'q') {
-                            a += StdDraw.nextKeyTyped();
-                            return true;
-                        } else {
-                            break;
-                        }
-                    }
-                }
-            }
-            return false;
-        }
+//        /** This is a Problematic function */
+//        public boolean inPut() {
+//            String a = "";
+//            while (true) {
+//                if (StdDraw.hasNextKeyTyped()) {
+//                    if (StdDraw.nextKeyTyped() == ':') {
+//                        a += StdDraw.nextKeyTyped();
+//                        if (StdDraw.nextKeyTyped() == 'Q' || StdDraw.nextKeyTyped() == 'q') {
+//                            a += StdDraw.nextKeyTyped();
+//                            return true;
+//                        } else {
+//                            break;
+//                        }
+//                    }
+//                }
+//            }
+//            return false;
+//        }
         public void quit() {
-            if (inPut()) {
-                File file = new File("Old.txt");
-                if (!file.exists()) {
-                    try {
-                        file.createNewFile();
-                        System.exit(0);
-                    } catch (IOException e) {
-                        throw new RuntimeException(e);
-                    }
-                } else {
-                }
+//            if (inPut()) {
+////                setupPersistence();
+//                File oldFile = new File("Old.txt");
+//                if (!oldFile.exists()) {
+//                    try {
+//                        oldFile.createNewFile();
+//                        System.exit(0);
+//                    } catch (IOException e) {
+//                        throw new RuntimeException(e);
+//                    }
+//                } else {
+//                }
+//            }
+        }
+
+    /** write m
+     * d */
+        public String readSaveFile() {
+            if (Utils.join(CWD, "save.txt").exists()) {
+                return readContentsAsString(Utils.join(CWD, "save.txt"));
+            } else {
+                return "";
+            }
+        }
+        public void Saving(String input) {
+            File oldGame = Utils.join(CWD, "save.txt");
+            writeContents(oldGame, input);
+        }
+        public static void validateNumArgs(String cmd, String[] args, int n) {
+            if (args.length != n) {
+                throw new RuntimeException(
+                        String.format("Invalid number of arguments for: %s.", cmd));
             }
         }
     }
