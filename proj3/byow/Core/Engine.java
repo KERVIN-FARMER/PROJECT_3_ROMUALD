@@ -49,6 +49,7 @@ public class Engine {
                 if (!menuCalled) {
                     new Menu(StdDraw.nextKeyTyped());
                     menuCalled = true;
+                    break;
                 }
             }
         }
@@ -254,6 +255,71 @@ public class Engine {
         Game loaded = new Game(wrld, seed, savedInputs);
         loaded.PlayGame();
     }
+    private void WinScreen() {
+        StdDraw.setCanvasSize(WIDTH * TILE_SIZE, HEIGHT * TILE_SIZE);
+        Font font = new Font("Monaco", Font.BOLD, TILE_SIZE * 3);
+        StdDraw.setFont(font);
+        StdDraw.setXscale(0, WIDTH);
+        StdDraw.setYscale(0, HEIGHT);
+        StdDraw.clear(new Color(0, 0, 0));
+        StdDraw.setPenColor(Color.WHITE);
+        StdDraw.text(40, 25, "Congratulation !");
+        StdDraw.text(40, 20, "You won!");
+        font = new Font("Monaco", Font.PLAIN, TILE_SIZE + 4 );
+        StdDraw.setFont(font);
+        StdDraw.text(40, 10, "Back to Menu (M)");
+        StdDraw.text(40, 5, "Quit (Q)");
+        StdDraw.show();
+        while (true) {
+            if (StdDraw.hasNextKeyTyped()) {
+                Character input = StdDraw.nextKeyTyped();
+                if (input == 'm' || input == 'M') {
+                    interactWithKeyboard();
+                    break;
+                }
+                if (input == 'q' || input == 'Q') {
+                    System.exit(0);
+                    break;
+                }
+            }
+        }
+    }
+    private void LossScreen() {
+        StdDraw.setCanvasSize(WIDTH * TILE_SIZE, HEIGHT * TILE_SIZE);
+        Font font = new Font("Monaco", Font.BOLD, TILE_SIZE * 3);
+        StdDraw.setFont(font);
+        StdDraw.setXscale(0, WIDTH);
+        StdDraw.setYscale(0, HEIGHT);
+        StdDraw.clear(new Color(0, 0, 0));
+        StdDraw.setPenColor(Color.WHITE);
+        StdDraw.text(40, 25, "Welp...");
+        StdDraw.text(40, 20, "Good try");
+        font = new Font("Monaco", Font.PLAIN, TILE_SIZE + 4 );
+        StdDraw.setFont(font);
+        StdDraw.text(40, 10, "Back to Menu (M)");
+        StdDraw.text(40, 5, "Quit (Q)");
+        StdDraw.show();
+        while (true) {
+            if (StdDraw.hasNextKeyTyped()) {
+                Character input = StdDraw.nextKeyTyped();
+                if (input == 'm' || input == 'M') {
+                    interactWithKeyboard();
+                    break;
+                }
+                if (input == 'q' || input == 'Q') {
+                    System.exit(0);
+                    break;
+                }
+            }
+        }
+    }
+    private void EndGame(World world) {
+        if (world.AllEntitiesDead()) {
+            WinScreen();
+        } else {
+            LossScreen();
+        }
+    }
     public class Game {
         //internal class which will generate and play games
         public World world;
@@ -288,7 +354,6 @@ public class Engine {
                                 hud(world);
                                 mouseHUD(world.getMap());
                                 if (world.CheckGameOver()) {
-                                    System.out.println("ded lul");
                                     StopGame = true;
                                 }
                             }
@@ -302,7 +367,6 @@ public class Engine {
                                 hud(world);
                                 mouseHUD(world.getMap());
                                 if (world.CheckGameOver()) {
-                                    System.out.println("ded lul");
                                     StopGame = true;
                                 }
                             }
@@ -317,7 +381,6 @@ public class Engine {
                                 hud(world);
                                 mouseHUD(world.getMap());
                                 if (world.CheckGameOver()) {
-                                    System.out.println("ded lul");
                                     StopGame = true;
                                 }
                             }
@@ -332,7 +395,6 @@ public class Engine {
                                 hud(world);
                                 mouseHUD(world.getMap());
                                 if (world.CheckGameOver()) {
-                                    System.out.println("ded lul");
                                     StopGame = true;
                                 }
                             }
@@ -363,13 +425,10 @@ public class Engine {
                     }
                 }
             }
-            //TODO: endGame
             while (!StdDraw.hasNextKeyTyped()) {
-
+                continue;
             }
-            if (StdDraw.nextKeyTyped() == 'n' || StdDraw.nextKeyTyped() == 'N') {
-                interactWithKeyboard();
-            }
+            EndGame(world);
         }
     }
 }

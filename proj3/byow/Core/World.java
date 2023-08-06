@@ -191,7 +191,10 @@ public class World {
         }
     }
     public Boolean CheckGameOver() {
-        return _player.IsDead() || (_player.GetCharge() < 1 && _player.GetEnergy() < 1);
+        return _player.IsDead() || (_player.GetCharge() < 1 && _player.GetEnergy() < 1) || AllEntitiesDead();
+    }
+    public Boolean AllEntitiesDead() {
+         return _enemies.EntityList.size() == 0;
     }
     public Player get_player() {
         return _player;
@@ -215,35 +218,35 @@ public class World {
     public void ProcessInput(Character c) {
         switch (c) {
             case 'w', 'W':
-                if (!_player.IsDead()) {
+                if (!CheckGameOver()) {
                     _player.move('w');
                     _map = _player.ReturnMap();
                     MoveEnemies();
                 }
                 break;
             case 'a', 'A':
-                if (!_player.IsDead()) {
+                if (!CheckGameOver()) {
                     _player.move('a');
                     _map = _player.ReturnMap();
                     MoveEnemies();
                 }
                 break;
             case 's', 'S':
-                if (!_player.IsDead()) {
+                if (!CheckGameOver()) {
                     _player.move('s');
                     _map = _player.ReturnMap();
                     MoveEnemies();
                 }
                 break;
             case 'd', 'D':
-                if (!_player.IsDead()) {
+                if (!CheckGameOver()) {
                     _player.move('d');
                     _map = _player.ReturnMap();
                     MoveEnemies();
                 }
                 break;
             case 'e', 'E':
-                if (!_player.IsDead()) {
+                if (!CheckGameOver()) {
                     attack();
                     MoveEnemies();
                 }
