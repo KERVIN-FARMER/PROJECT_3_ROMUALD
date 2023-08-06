@@ -40,12 +40,13 @@ public class Menu {
                     Engine engine = new Engine();
                     engine.LoadSave();
                     break;
-
+                case 'r', 'R':
+                    Engine engine2 = new Engine();
+                    engine2.RecallSave();
+                    break;
                 case 'Q', 'q':
-                    System.out.println("Q");
-                    StdDraw.clear(Color.BLACK);
-                    return;
-
+                    System.exit(0);
+                    break;
                 default:
                     System.out.println("No Such Commands Exists");
                     System.exit(0);
