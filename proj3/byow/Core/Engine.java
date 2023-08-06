@@ -59,20 +59,28 @@ public class Engine {
         double x = mouseX();
         double y = mouseY();
         StdDraw.setPenColor(Color.CYAN);
+//        Font fontBig = new Font("Monaco", Font.BOLD, 30);
+//        StdDraw.setFont(fontBig);
         if (x < 10) {
             textRight(x, y, world[(int) x][(int) y].description());
         } else {
             textLeft(x, y, world[(int) x][(int) y].description());
         }
+        StdDraw.show();
     }
 
     /** Title HUD */
-    public void hud(TETile[][] world) {
-        int x = world.length;
-        int y = world[x].length;
-        text(x/10, 9*y/10, "Energy:");
-        text(x/10, 8*y/10, "Charge:");
-        text(x/2, 17*y/20, "Tile:");
+    public void hud(World world) {
+        int x = world.getWidth();
+        int y = world.getHeight();
+        StdDraw.setPenColor(Color.CYAN);
+//        Font fontBig = new Font("Monaco", Font.BOLD, 30);
+//        StdDraw.setFont(fontBig);
+        text(x / 20, y - 1, "Energy: " + world.get_player().GetEnergy());
+        text(x / 20, y - 2, "Charge: " + world.get_player().GetCharge());
+        text(x / 2, y - 1, world.getMap()[(int) mouseX()][(int) mouseY()].description());
+//        text(x/2, 17*y/20, "Tile:");
+        StdDraw.show();
     }
 
     /**
@@ -238,6 +246,8 @@ public class Engine {
                                 world.SetMap(play.ReturnMap());
                                 world.MoveEnemies();
                                 ter.renderFrame(world.getMap());
+                                hud(world);
+                                mouseHUD(world.getMap());
                                 if (world.CheckGameOver()) {
                                     System.out.println("ded lul");
                                     StopGame = true;
@@ -250,6 +260,8 @@ public class Engine {
                                 world.SetMap(play.ReturnMap());
                                 world.MoveEnemies();
                                 ter.renderFrame(world.getMap());
+                                hud(world);
+                                mouseHUD(world.getMap());
                                 if (world.CheckGameOver()) {
                                     System.out.println("ded lul");
                                     StopGame = true;
@@ -263,6 +275,8 @@ public class Engine {
                                 world.SetMap(play.ReturnMap());
                                 world.MoveEnemies();
                                 ter.renderFrame(world.getMap());
+                                hud(world);
+                                mouseHUD(world.getMap());
                                 if (world.CheckGameOver()) {
                                     System.out.println("ded lul");
                                     StopGame = true;
@@ -276,6 +290,8 @@ public class Engine {
                                 world.SetMap(play.ReturnMap());
                                 world.MoveEnemies();
                                 ter.renderFrame(world.getMap());
+                                hud(world);
+                                mouseHUD(world.getMap());
                                 if (world.CheckGameOver()) {
                                     System.out.println("ded lul");
                                     StopGame = true;
@@ -288,6 +304,8 @@ public class Engine {
                             world.SetMap(play.ReturnMap());
                             world.MoveEnemies();
                             ter.renderFrame(world.getMap());
+                            hud(world);
+                            mouseHUD(world.getMap());
                             if (world.CheckGameOver()) {
                                 System.out.println("ded lul");
                                 StopGame = true;
