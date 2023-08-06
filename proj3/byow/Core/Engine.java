@@ -41,6 +41,7 @@ public class Engine {
         StdDraw.setFont(font);
         StdDraw.text(40, 30, "New Game (N)");
         StdDraw.text(40, 25, "Load Game (L)");
+        StdDraw.text(40, 20, "Recall Game (R)");
         StdDraw.text(40, 10, "Quit (Q)");
         StdDraw.show();
         while (true) {
@@ -112,7 +113,6 @@ public class Engine {
         //
         // See proj3.byow.InputDemo for a demo of how you can make a nice clean interface
         // that works for many different input types.
-
         if (input.charAt(0) == 'n' || input.charAt(0) == 'N') {
            // String parsedInput = parseInput(input);
             String parsedLong = "";
@@ -143,11 +143,22 @@ public class Engine {
             //then going to have to parse for other inputs
             //this bit is just for testing purposes
 
+            /*
             TERenderer ter = new TERenderer();
             ter.initialize(wrld.getWidth(), wrld.getHeight());
-            ter.renderFrame(wrld.getMap());
+            ter.renderFrame(wrld.getMap());*/
 
             return wrld.getMap();
+        } else {
+            if (input.charAt(0) == 'l' || input.charAt(0) == 'L') {
+                String nString = "";
+                for (int i = 1; i < input.length(); i++) {
+                    nString += input.charAt(i);
+                }
+                String saved = readSaveFile();
+                nString = saved + nString;
+                return interactWithInputString(nString);
+            }
         }
         return null;
     }
@@ -211,6 +222,34 @@ public class Engine {
             wrld.ProcessInput(input.charAt(i));
             savedInputs += input.charAt(i);
             i++;
+        }
+        Game loaded = new Game(wrld, seed, savedInputs);
+        loaded.PlayGame();
+    }
+    public void RecallSave() {
+        String input = readSaveFile();
+
+        // String parsedInput = parseInput(input);
+        String parsedLong = "";
+        int i = 1;
+        while (input.charAt(i) != 'S' && input.charAt(i) != 's') {
+            parsedLong += input.charAt(i);
+            i++;
+        }
+        i++;
+        long seed = Long.parseLong(parsedLong);
+        World wrld = new World(new Random(seed), WIDTH, HEIGHT, 9);
+        wrld.MakeWorld();
+        String savedInputs = "";
+        TERenderer ter = new TERenderer();
+        ter.initialize(wrld.getWidth(), wrld.getHeight());
+        ter.renderFrame(wrld.getMap());
+        while (i < input.length()) {
+            wrld.ProcessInput(input.charAt(i));
+            savedInputs += input.charAt(i);
+            i++;
+            ter.renderFrame(wrld.getMap());
+            StdDraw.pause(500);
         }
         Game loaded = new Game(wrld, seed, savedInputs);
         loaded.PlayGame();
@@ -318,6 +357,7 @@ public class Engine {
                             if (StdDraw.nextKeyTyped() == 'q' || StdDraw.nextKeyTyped() == 'Q') {
                                 Saving("n" + Seed + "s" + savedInputs);
                                 StopGame = true;
+                                System.exit(0);
                             }
                             break;
                     }
