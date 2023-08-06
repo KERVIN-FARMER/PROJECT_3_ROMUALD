@@ -352,7 +352,7 @@ public class Engine {
                             break;
                         case ':':
                             while (!StdDraw.hasNextKeyTyped()) {
-
+                                continue;
                             }
                             if (StdDraw.nextKeyTyped() == 'q' || StdDraw.nextKeyTyped() == 'Q') {
                                 Saving("n" + Seed + "s" + savedInputs);
