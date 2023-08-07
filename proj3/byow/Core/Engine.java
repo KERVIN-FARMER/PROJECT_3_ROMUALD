@@ -2,6 +2,7 @@ package byow.Core;
 
 import byow.TileEngine.TERenderer;
 import byow.TileEngine.TETile;
+import byow.TileEngine.Tileset;
 import edu.princeton.cs.algs4.StdDraw;
 
 import java.awt.*;
@@ -22,6 +23,7 @@ public class Engine {
     public boolean newGame = false;
     public boolean menuCalled = false;
     public String savedInputs = "";
+    public boolean lowLight = false;
 
     /**
      * Method used for exploring a fresh world. This method should handle all inputs,
@@ -320,6 +322,58 @@ public class Engine {
             LossScreen();
         }
     }
+    public TETile[][] LowLightMap(World world) {
+        int ox = world.get_player().position.a;
+        int oy = world.get_player().position.b;
+        TETile[][] map = world.getMap();
+        TETile[][] res = new TETile[world.getWidth()][world.getHeight()];
+
+        for (int i = 0; i < world.getWidth(); i++) {
+            for (int j = 0; j < world.getHeight(); j++) {
+                res[i][j] = Tileset.NOTHING;
+            }
+        }
+
+        for (int i = -1; i < 2; i++) {
+            for (int j = -1; j < 2; j++) {
+                res[ox + i][oy + j] = map[ox + i][oy + j];
+            }
+        }
+
+        if (ox - 2 >= 0) {
+            for (int j = -1; j < 2; j++) {
+                res[ox - 2][oy + j] = map[ox - 2][oy + j];
+            }
+            if (ox - 3 >= 0) {
+                res[ox - 3][oy] = map[ox - 3][oy];
+            }
+        }
+        if (oy - 2 >= 0) {
+            for (int i = -1; i < 2; i++) {
+                res[ox + i ][oy - 2] = map[ox + i][oy - 2];
+            }
+            if (oy - 3 >= 0) {
+                res[ox][oy - 3] = map[ox][oy - 3];
+            }
+        }
+        if (ox + 2 <= world.getWidth()) {
+            for (int j = -1; j < 2; j++) {
+                res[ox + 2][oy + j] = map[ox + 2][oy + j];
+            }
+            if (ox + 3 <= world.getWidth()) {
+                res[ox + 3][oy] = map[ox + 3][oy];
+            }
+        }
+        if (oy + 2 <= world.getHeight()) {
+            for (int i = -1; i < 2; i++) {
+                res[ox + i ][oy + 2] = map[ox + i][oy + 2];
+            }
+            if (oy - 3 >= world.getHeight()) {
+                res[ox][oy + 3] = map[ox][oy + 3];
+            }
+        }
+        return res;
+    }
     public class Game {
         //internal class which will generate and play games
         public World world;
@@ -350,7 +404,11 @@ public class Engine {
                             if (play.move('w')) {
                                 world.SetMap(play.ReturnMap());
                                 world.MoveEnemies();
-                                ter.renderFrame(world.getMap());
+                                if (lowLight) {
+                                    ter.renderFrame(LowLightMap(world));
+                                } else {
+                                    ter.renderFrame(world.getMap());
+                                }
                                 hud(world);
                                 mouseHUD(world.getMap());
                                 if (world.CheckGameOver()) {
@@ -363,7 +421,11 @@ public class Engine {
                             if (play.move('a')) {
                                 world.SetMap(play.ReturnMap());
                                 world.MoveEnemies();
-                                ter.renderFrame(world.getMap());
+                                if (lowLight) {
+                                    ter.renderFrame(LowLightMap(world));
+                                } else {
+                                    ter.renderFrame(world.getMap());
+                                }
                                 hud(world);
                                 mouseHUD(world.getMap());
                                 if (world.CheckGameOver()) {
@@ -377,7 +439,11 @@ public class Engine {
                             if (play.move('s')) {
                                 world.SetMap(play.ReturnMap());
                                 world.MoveEnemies();
-                                ter.renderFrame(world.getMap());
+                                if (lowLight) {
+                                    ter.renderFrame(LowLightMap(world));
+                                } else {
+                                    ter.renderFrame(world.getMap());
+                                }
                                 hud(world);
                                 mouseHUD(world.getMap());
                                 if (world.CheckGameOver()) {
@@ -391,7 +457,11 @@ public class Engine {
                             if (play.move('d')) {
                                 world.SetMap(play.ReturnMap());
                                 world.MoveEnemies();
-                                ter.renderFrame(world.getMap());
+                                if (lowLight) {
+                                    ter.renderFrame(LowLightMap(world));
+                                } else {
+                                    ter.renderFrame(world.getMap());
+                                }
                                 hud(world);
                                 mouseHUD(world.getMap());
                                 if (world.CheckGameOver()) {
@@ -399,12 +469,16 @@ public class Engine {
                                 }
                             }
                             break;
-                        case 'e':
+                        case 'e', 'E':
                             savedInputs += 'e';
                             world.attack();
                             world.SetMap(play.ReturnMap());
                             world.MoveEnemies();
-                            ter.renderFrame(world.getMap());
+                            if (lowLight) {
+                                ter.renderFrame(LowLightMap(world));
+                            } else {
+                                ter.renderFrame(world.getMap());
+                            }
                             hud(world);
                             mouseHUD(world.getMap());
                             if (world.CheckGameOver()) {
@@ -421,6 +495,17 @@ public class Engine {
                                 StopGame = true;
                                 System.exit(0);
                             }
+                            break;
+                        case 't', 'T':
+                            if(!lowLight) {
+                                lowLight = true;
+                                ter.renderFrame(LowLightMap(world));
+                            } else {
+                                lowLight = false;
+                                ter.renderFrame(world.getMap());
+                            }
+                            hud(world);
+                            mouseHUD(world.getMap());
                             break;
                     }
                 }
