@@ -21,31 +21,31 @@ public class World {
     private Stack<Path> _path;
     private Player _player;
     private Enemy _enemies;
-    public World (Random rnd) {
-        _rnd = rnd; // not making an empty constructor bc need to be able to track seed (System.currentTimeMillis() will be used to make random seeds)
+    public World(Random rnd) {
+        _rnd = rnd;
         _height = 50;
         _width = 80;
         _map = new TETile[_width][_height];
-        InitMap();
+        initMap();
         _rooms = new ArrayList<>();
         _path = new Stack<>();
         _player = new Player(200, 0);
         _level = 10;
 
     }
-    public World (Random rnd, int width, int height, int level) {
+    public World(Random rnd, int width, int height, int level) {
         _rnd = rnd;
         _height = height;
         _width = width;
         _map = new TETile[_width][_height];
-        InitMap();
+        initMap();
         _rooms = new ArrayList<>();
         _path = new Stack<>();
         _player = new Player(200, 0);
         _level = level;
     }
 
-    public void InitMap () {
+    public void initMap() {
         for (int i = 0; i < _width; i++) {
             for (int j = 0; j < _height; j++) {
                 _map[i][j] = Tileset.NOTHING;
@@ -53,18 +53,18 @@ public class World {
         }
     }
 
-    private void GenerateRooms() {
+    private void generateRooms() {
         // also randomly makes paths between the generated rooms
-        int RoomAmount = _rnd.nextInt(10,16);
-        for (int i = 0; i < RoomAmount; i++) {
-            int nWidth = _rnd.nextInt(4,_width/4);
-            int nHeight = _rnd.nextInt(4,_height/4);
-            int nOx = _rnd.nextInt(3,_width - nWidth - 3);
-            int nOy = _rnd.nextInt(3,_height - nHeight - 3);
+        int roomAmount = _rnd.nextInt(10, 16);
+        for (int i = 0; i < roomAmount; i++) {
+            int nWidth = _rnd.nextInt(4, _width / 4);
+            int nHeight = _rnd.nextInt(4, _height / 4);
+            int nOx = _rnd.nextInt(3, _width - nWidth - 3);
+            int nOy = _rnd.nextInt(3, _height - nHeight - 3);
             //generate the room
-            Room nRoom = new Room( nWidth, nHeight, nOx, nOy, _map);
+            Room nRoom = new Room(nWidth, nHeight, nOx, nOy, _map);
             //pathMaking
-            if(_rooms.size() != 0) {
+            if (_rooms.size() != 0) {
                 //choose a random existing room
                 int roomIndex = _rnd.nextInt(_rooms.size());
                 Path nPath = new Path(_rooms.get(roomIndex).getMiddle(), nRoom.getMiddle(), _map);
@@ -73,29 +73,29 @@ public class World {
             _rooms.add(nRoom);
         }
     }
-    public void MakeWorld() {
+    public void makeWorld() {
         //call make room (Room.class)
-        GenerateRooms();
+        generateRooms();
         for (Room room : _rooms) {
-            room.MakeRoom();
+            room.makeRoom();
         }
         //call make paths (Path.class)
         while (!_path.isEmpty()) {
             Path path = _path.pop();
-            path.MakePath();;
+            path.makePath();
         }
         //call make walls (this class)
         putWalls();
         //spawn other entities
-        SpawnPlayer();
-        SpawnCharges(_level);
-        SpawnEnemy(_level);
-        _player.UpdateMap(_map);
+        spawnPlayer();
+        spawnCharges(_level);
+        spawnEnemy(_level);
+        _player.updateMap(_map);
 
     }
     private void putWalls() {
         //parse map and check if floors have either floor or void around them. If void, replace with wall.
-        for(int x = 0; x < _width; x++) {
+        for (int x = 0; x < _width; x++) {
             for (int y = 0; y < _height; y++) {
                 if (_map[x][y].description().equals("floor")) { //check if tile is floor
                     for (int i = -1; i < 2; i++) {
@@ -110,21 +110,21 @@ public class World {
         }
     }
 
-    private void SpawnPlayer() {
+    private void spawnPlayer() {
         int ox = _rnd.nextInt(_width);
         int oy = _rnd.nextInt(_height);
-        while(!_map[ox][oy].description().equals("floor")) {
+        while (!_map[ox][oy].description().equals("floor")) {
             ox = _rnd.nextInt(_width);
             oy = _rnd.nextInt(_height);
         }
         _map[ox][oy] = Tileset.AVATAR;
-        _player.SetPosition(new Pair(ox, oy));
+        _player.setPosition(new Pair(ox, oy));
     }
-    private void SpawnCharges(int amount) {
+    private void spawnCharges(int amount) {
         for (int i = 0; i < amount; i++) {
             int ox = _rnd.nextInt(_width);
             int oy = _rnd.nextInt(_height);
-            while(!_map[ox][oy].description().equals("floor")) {
+            while (!_map[ox][oy].description().equals("floor")) {
                 ox = _rnd.nextInt(_width);
                 oy = _rnd.nextInt(_height);
             }
@@ -132,75 +132,78 @@ public class World {
         }
     }
 
-    private void SpawnEnemy(int amount) {
+    private void spawnEnemy(int amount) {
         _enemies = new Enemy();
         for (int i = 0; i < amount; i++) {
             int ox = _rnd.nextInt(_width);
             int oy = _rnd.nextInt(_height);
-            while(!_map[ox][oy].description().equals("floor")) {
+            while (!_map[ox][oy].description().equals("floor")) {
                 ox = _rnd.nextInt(_width);
                 oy = _rnd.nextInt(_height);
             }
             _map[ox][oy] = Tileset.ENTITY;
-            _enemies.AddEntity(new Pair(ox, oy));
+            _enemies.addEntity(new Pair(ox, oy));
         }
     }
-    public void MoveEnemies() {
-        if(_enemies.EntityList.size() != 0) {
-            for (Enemy.Entity ent : _enemies.EntityList) {
+    public void moveEnemies() {
+        if (_enemies.getEntityList().size() != 0) {
+            for (Enemy.Entity ent : _enemies.getEntityList()) {
                 int ox = _rnd.nextInt(-1, 2);
                 int oy = _rnd.nextInt(-1, 2);
-                while (!_map[ent.position.a + ox][ent.position.b + oy].description().equals("floor") && !_map[ent.position.a + ox][ent.position.b + oy].description().equals("you")) {
+                while (!_map[ent.position.getA() + ox][ent.position.getB() + oy].description().equals("floor")
+                        &&
+                        !_map[ent.position.getA() + ox][ent.position.getB() + oy].description().equals("you")) {
                     ox = _rnd.nextInt(-1, 2);
                     oy = _rnd.nextInt(-1, 2);
                 }
-                if (_map[ent.position.a + ox][ent.position.b + oy].description().equals("you")) {
-                    _map[ent.position.a + ox][ent.position.b + oy] = Tileset.ENTITY;
-                    _map[ent.position.a][ent.position.b] = Tileset.FLOOR;
-                    ent.position = new Pair(ent.position.a + ox, ent.position.b + oy);
-                    _player.Dies();
+                if (_map[ent.position.getA() + ox][ent.position.getB() + oy].description().equals("you")) {
+                    _map[ent.position.getA() + ox][ent.position.getB() + oy] = Tileset.ENTITY;
+                    _map[ent.position.getA()][ent.position.getB()] = Tileset.FLOOR;
+                    ent.position = new Pair(ent.position.getA() + ox, ent.position.getB() + oy);
+                    _player.dies();
                 } else {
-                    _map[ent.position.a + ox][ent.position.b + oy] = Tileset.ENTITY;
-                    _map[ent.position.a][ent.position.b] = Tileset.FLOOR;
-                    ent.position = new Pair(ent.position.a + ox, ent.position.b + oy);
+                    _map[ent.position.getA() + ox][ent.position.getB() + oy] = Tileset.ENTITY;
+                    _map[ent.position.getA()][ent.position.getB()] = Tileset.FLOOR;
+                    ent.position = new Pair(ent.position.getA() + ox, ent.position.getB() + oy);
                 }
             }
         }
     }
     public void attack() {
-        if (_player.GetCharge() > 0) {
+        if (_player.getCharge() > 0) {
             for (int i = -1; i < 2; i++) {
                 for (int j = -1; j < 2; j++) {
-                    if (_map[_player.position.a + i][_player.position.b + j].description().equals("enemy")) {
-                        //instead of detroying the enemy object, as we don't have access to that, change the tile to floor, have the enemy check its coordinates.
+                    if (_map[_player.position.getA() + i][_player.position.getB() + j].description().equals("enemy")) {
+                        //instead of detroying the enemy object, as we don't have access to that,
+                        // change the tile to floor, have the enemy check its coordinates.
                         // If it was replaced, by floor, have it destroy itself
-                        RemoveEntity(new Pair(_player.position.a + i, _player.position.b + j));
-                        _map[_player.position.a + i][_player.position.b + j] = Tileset.FLOOR;
+                        removeEntity(new Pair(_player.position.getA() + i, _player.position.getB() + j));
+                        _map[_player.position.getA() + i][_player.position.getB() + j] = Tileset.FLOOR;
                     }
                 }
             }
-            _player.SetCharge(_player.GetCharge() - 1);
+            _player.setCharge(_player.getCharge() - 1);
         }
     }
-    private void RemoveEntity(Pair position) {
-        for (int i = 0; i < _enemies.EntityList.size(); i++) {
-            if ( _enemies.EntityList.get(i).position.equals(position)) {
-                _enemies.EntityList.get(i).Destroy();
+    private void removeEntity(Pair position) {
+        for (int i = 0; i < _enemies.getEntityList().size(); i++) {
+            if (_enemies.getEntityList().get(i).position.equals(position)) {
+                _enemies.getEntityList().get(i).destroy();
                 break;
             }
         }
     }
-    public Boolean CheckGameOver() {
-        return _player.IsDead() || (_player.GetCharge() < 1 && _player.GetEnergy() < 1) || AllEntitiesDead();
+    public Boolean checkGameOver() {
+        return _player.isDead() || (_player.getCharge() < 1 && _player.getEnergy() < 1) || allEntitiesDead();
     }
-    public Boolean AllEntitiesDead() {
-         return _enemies.EntityList.size() == 0;
+    public Boolean allEntitiesDead() {
+        return _enemies.getEntityList().size() == 0;
     }
-    public Player get_player() {
+    public Player getPlayer() {
         return _player;
     }
 
-    public TETile[][] getMap(){
+    public TETile[][] getMap() {
         return _map;
     }
     public int getHeight() {
@@ -209,47 +212,49 @@ public class World {
     public int getWidth() {
         return _width;
     }
-    public void SetMap(TETile[][] map) {
+    public void setMap(TETile[][] map) {
         _map = map;
     }
     public Random getRandom() {
         return _rnd;
     }
-    public void ProcessInput(Character c) {
+    public void processInput(Character c) {
         switch (c) {
             case 'w', 'W':
-                if (!CheckGameOver()) {
+                if (!checkGameOver()) {
                     _player.move('w');
-                    _map = _player.ReturnMap();
-                    MoveEnemies();
+                    _map = _player.returnMap();
+                    moveEnemies();
                 }
                 break;
             case 'a', 'A':
-                if (!CheckGameOver()) {
+                if (!checkGameOver()) {
                     _player.move('a');
-                    _map = _player.ReturnMap();
-                    MoveEnemies();
+                    _map = _player.returnMap();
+                    moveEnemies();
                 }
                 break;
             case 's', 'S':
-                if (!CheckGameOver()) {
+                if (!checkGameOver()) {
                     _player.move('s');
-                    _map = _player.ReturnMap();
-                    MoveEnemies();
+                    _map = _player.returnMap();
+                    moveEnemies();
                 }
                 break;
             case 'd', 'D':
-                if (!CheckGameOver()) {
+                if (!checkGameOver()) {
                     _player.move('d');
-                    _map = _player.ReturnMap();
-                    MoveEnemies();
+                    _map = _player.returnMap();
+                    moveEnemies();
                 }
                 break;
             case 'e', 'E':
-                if (!CheckGameOver()) {
+                if (!checkGameOver()) {
                     attack();
-                    MoveEnemies();
+                    moveEnemies();
                 }
+                break;
+            default:
                 break;
         }
     }
@@ -257,59 +262,61 @@ public class World {
         World wrld = new World(new Random(), 80, 50, 10);
         TERenderer ter = new TERenderer();
         ter.initialize(wrld._width, wrld._height);
-        wrld.MakeWorld();
+        wrld.makeWorld();
         ter.renderFrame(wrld._map);
-        Player play = wrld.get_player();
+        Player play = wrld.getPlayer();
 
         while (true) {
             if (StdDraw.hasNextKeyTyped()) {
                 switch (StdDraw.nextKeyTyped()) {
                     case 'z':
                         play.move('w');
-                        wrld._map = play.ReturnMap();
-                        wrld.MoveEnemies();
+                        wrld._map = play.returnMap();
+                        wrld.moveEnemies();
                         ter.renderFrame(wrld._map);
-                        if (wrld.CheckGameOver()) {
+                        if (wrld.checkGameOver()) {
                             System.out.println("ded lul");
                         }
                         break;
                     case 'q':
                         play.move('a');
-                        wrld._map = play.ReturnMap();
-                        wrld.MoveEnemies();
+                        wrld._map = play.returnMap();
+                        wrld.moveEnemies();
                         ter.renderFrame(wrld._map);
-                        if (wrld.CheckGameOver()) {
+                        if (wrld.checkGameOver()) {
                             System.out.println("ded lul");
                         }
                         break;
 
                     case 's':
                         play.move('s');
-                        wrld._map = play.ReturnMap();
-                        wrld.MoveEnemies();
+                        wrld._map = play.returnMap();
+                        wrld.moveEnemies();
                         ter.renderFrame(wrld._map);
-                        if (wrld.CheckGameOver()) {
+                        if (wrld.checkGameOver()) {
                             System.out.println("ded lul");
                         }
                         break;
 
                     case 'd':
                         play.move('d');
-                        wrld._map = play.ReturnMap();
-                        wrld.MoveEnemies();
+                        wrld._map = play.returnMap();
+                        wrld.moveEnemies();
                         ter.renderFrame(wrld._map);
-                        if (wrld.CheckGameOver()) {
+                        if (wrld.checkGameOver()) {
                             System.out.println("ded lul");
                         }
                         break;
                     case 'e':
                         wrld.attack();
-                        wrld._map = play.ReturnMap();
-                        wrld.MoveEnemies();
+                        wrld._map = play.returnMap();
+                        wrld.moveEnemies();
                         ter.renderFrame(wrld._map);
-                        if (wrld.CheckGameOver()) {
+                        if (wrld.checkGameOver()) {
                             System.out.println("ded lul");
                         }
+                        break;
+                    default:
                         break;
                 }
             }

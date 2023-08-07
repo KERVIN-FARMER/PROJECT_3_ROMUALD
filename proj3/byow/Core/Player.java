@@ -5,102 +5,86 @@ import byow.TileEngine.Tileset;
 public class Player {
     // interaction class to be built later
     Pair position;
-    private int Energy;
-    private int MaxEnergy;
-    private int Charge;
-    private TETile[][] Map;
-    private Boolean Dead;
+    private int energy;
+    private int maxEnergy;
+    private int charge;
+    private TETile[][] map;
+    private Boolean dead;
 
     public Player(int maxEnergy, int charge) {
-        MaxEnergy = maxEnergy;
-        Energy = MaxEnergy;
-        Charge = charge;
-        Dead = false;
-        position = new Pair (0,0);
+        this.maxEnergy = maxEnergy;
+        this.energy = maxEnergy;
+        this.charge = charge;
+        dead = false;
+        position = new Pair(0, 0);
     }
     public Boolean move(char dir) {
         //takes in a direction to move in and  try to move. If player was able to move, update position, return true
         switch (dir) {
             case 'W', 'w':
-                return checkDir(new Pair(position.a, position.b + 1));
+                return checkDir(new Pair(position.getA(), position.getB() + 1));
             case 'A', 'a':
-                return checkDir(new Pair(position.a - 1, position.b));
+                return checkDir(new Pair(position.getA() - 1, position.getB()));
             case 'S', 's':
-                return checkDir(new Pair (position.a, position.b - 1));
+                return checkDir(new Pair(position.getA(), position.getB() - 1));
             case 'D', 'd':
-                return checkDir(new Pair(position.a + 1, position.b));
+                return checkDir(new Pair(position.getA() + 1, position.getB()));
             default:
                 return false;
         }
     }
     private Boolean checkDir(Pair pos) {
-        if (Energy < 1) {
+        if (energy < 1) {
             return true;
         }
-        if (Map[pos.a][pos.b].description().equals("floor")) {
-            Map[pos.a][pos.b] = Tileset.AVATAR;
-            Map[position.a][position.b] = Tileset.FLOOR;
+        if (map[pos.getA()][pos.getB()].description().equals("floor")) {
+            map[pos.getA()][pos.getB()] = Tileset.AVATAR;
+            map[position.getA()][position.getB()] = Tileset.FLOOR;
             position = pos;
-            Energy -= 1;
+            energy -= 1;
             return true;
         }
-        if (Map[pos.a][pos.b].description().equals("enemy")) {
-            Map[pos.a][pos.b] = Tileset.AVATAR;
-            Map[position.a][position.b] = Tileset.FLOOR;
+        if (map[pos.getA()][pos.getB()].description().equals("enemy")) {
+            map[pos.getA()][pos.getB()] = Tileset.AVATAR;
+            map[position.getA()][position.getB()] = Tileset.FLOOR;
             position = pos;
-            Energy -= 1;
-            Dies();
+            energy -= 1;
+            dies();
             return true;
         }
-        if (Map[pos.a][pos.b].description().equals("charge")) {
-            Map[pos.a][pos.b] = Tileset.AVATAR;
-            Map[position.a][position.b] = Tileset.FLOOR;
+        if (map[pos.getA()][pos.getB()].description().equals("charge")) {
+            map[pos.getA()][pos.getB()] = Tileset.AVATAR;
+            map[position.getA()][position.getB()] = Tileset.FLOOR;
             position = pos;
-            Energy += 10;
-            Charge += 1;
+            energy += 10;
+            charge += 1;
             return true;
         }
         return false;
     }
-
-    /* moving this to the world class
-    public void attack() {
-        if (true) {
-            for (int i = -1; i < 2; i++) {
-                for (int j = -1; j < 2; j++) {
-                    if (Map[position.a + i][position.b].description().equals("enemy")) {
-                        //instead of detroying the enemy object, as we don't have access to that, change the tile to floor, have the enemy check its coordinates.
-                        // If it was replaced, by floor, have it destroy itself
-                        Map[position.a + i][position.b] = Tileset.FLOOR;
-                    }
-                }
-            }
-            Charge -= 1;
-        }
-    }*/
-    public int GetCharge() {
-        return Charge;
+    public int getCharge() {
+        return charge;
     }
-    public int GetEnergy() {
-        return Energy;
+    public int getEnergy() {
+        return energy;
     }
-    public void SetCharge(int num) {
-        Charge = num;
+    public void setCharge(int num) {
+        charge = num;
     }
-    public void SetPosition(Pair pos) {
+    public void setPosition(Pair pos) {
         position = pos;
     }
-    public void Dies() {
-        Dead = true;
+    public void dies() {
+        dead = true;
     }
-    public boolean IsDead() {
-        return Dead;
+    public boolean isDead() {
+        return dead;
     }
 
-    public void UpdateMap(TETile[][] map) {
-        Map = map;
+    public void updateMap(TETile[][] map) {
+        this.map = map;
     }
-    public TETile[][] ReturnMap() {
-        return Map;
+    public TETile[][] returnMap() {
+        return map;
     }
 }
